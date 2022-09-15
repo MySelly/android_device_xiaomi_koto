@@ -205,6 +205,9 @@ vendor.boostfwk.scroll.interrupt.touchboost=1
 vendor.boostfwk.scroll.policy.mode=1
 vendor.boostfwk.version=3
 
+# Incremental file system
+ro.incremental.enable=yes
+
 # Low memory killer
 ro.lmk.kill_heaviest_task=true
 ro.lmk.kill_timeout_ms=100
