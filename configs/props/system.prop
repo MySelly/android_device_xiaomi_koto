@@ -2,8 +2,12 @@
 persist.sys.fuse.passthrough.enable=true
 
 # Log tags that fill the log
+persist.log.tag.AudioPolicyConfig=E
+persist.log.tag.AudioPolicyService=E
 persist.log.tag.BLASTBufferQueue=S
+persist.log.tag.BluetoothAdapterService=E
 persist.log.tag.SurfaceControl=S
+persist.log.tag.WifiVendorHal=E
 persist.log.tag.statsd=S
 
 # Media
