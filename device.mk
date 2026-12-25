@@ -63,11 +63,21 @@ PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 # API levels
 PRODUCT_SHIPPING_API_LEVEL := 35
 
+# Boot control (the running system uses the stock service)
+PRODUCT_PACKAGES += \
+    android.hardware.boot-service.mediatek_recovery \
+    create_pl_dev \
+    create_pl_dev.recovery
+
 # Characteristics
 PRODUCT_CHARACTERISTICS := tablet
 
 # Dalvik
 PRODUCT_ENABLE_UFFD_GC := true
+
+# DRM
+PRODUCT_PACKAGES += \
+    android.hardware.drm-service.clearkey
 
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -75,6 +85,11 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # Fastbootd
 PRODUCT_PACKAGES += \
     fastbootd
+
+# Health
+PRODUCT_PACKAGES += \
+    android.hardware.health-service.mediatek \
+    android.hardware.health-service.mediatek-recovery
 
 # KeyMint and Gatekeeper
 # AOSP libraries the MiTEE services link against. init waits for keystore2 in
@@ -96,6 +111,15 @@ PRODUCT_PACKAGES += \
     libkeymint_remote_prov_support.vendor \
     libkeymint_support.vendor
 
+# Lineage Health
+PRODUCT_PACKAGES += \
+    vendor.lineage.health-service.default
+
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/battery/input_suspend)
+$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
+$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
+
 # MediaTek libraries built from source
 PRODUCT_PACKAGES += \
     chipinfo \
@@ -104,6 +128,10 @@ PRODUCT_PACKAGES += \
     libmtkperf_client_vendor \
     libperfctl_vendor \
     libpowerhalwrap_vendor
+
+# Power off alarm
+PRODUCT_PACKAGES += \
+    PowerOffAlarm
 
 # Public vendor libraries
 PRODUCT_COPY_FILES += \
@@ -129,6 +157,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/fstab.mt6789:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.mt6789 \
     $(LOCAL_PATH)/rootdir/etc/fstab.mt6789:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6789 \
     $(LOCAL_PATH)/rootdir/etc/ueventd.mt6789.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc
+
+# Sensors
+PRODUCT_PACKAGES += \
+    android.hardware.sensors-service.multihal
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
