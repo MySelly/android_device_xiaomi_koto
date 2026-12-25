@@ -197,5 +197,16 @@ PRODUCT_SOONG_NAMESPACES += \
 # USB (init.mt6789.usb.rc is ours)
 $(call soong_config_set_bool,mediatek_gadget,use_custom_usb_gadget_rc,true)
 
+# Wi-Fi
+PRODUCT_PACKAGES += \
+    android.hardware.wifi-service-lazy \
+    hostapd \
+    libwifi-hal-wrapper \
+    wlan_assistant \
+    wpa_supplicant
+
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/wifi/,$(TARGET_COPY_OUT_VENDOR)/etc/wifi)
+
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/taiko/taiko-vendor.mk)
