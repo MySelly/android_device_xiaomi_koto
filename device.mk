@@ -76,6 +76,26 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_PACKAGES += \
     fastbootd
 
+# KeyMint and Gatekeeper
+# AOSP libraries the MiTEE services link against. init waits for keystore2 in
+# post-fs-data, so the boot stops there silently if one of them is missing.
+PRODUCT_PACKAGES += \
+    android.hardware.gatekeeper-V1-ndk.vendor \
+    android.hardware.hardware_keystore.xml \
+    android.hardware.security.keymint-V4-ndk.vendor \
+    android.hardware.security.rkp-V3-ndk.vendor \
+    android.hardware.security.secureclock-V1-ndk.vendor \
+    android.hardware.security.sharedsecret-V1-ndk.vendor \
+    lib_android_keymaster_keymint_utils.vendor \
+    libcppbor.vendor \
+    libgatekeeper.vendor \
+    libkeymaster4support.vendor \
+    libkeymaster_messages.vendor \
+    libkeymaster_portable.vendor \
+    libkeymint.vendor \
+    libkeymint_remote_prov_support.vendor \
+    libkeymint_support.vendor
+
 # MediaTek libraries built from source
 PRODUCT_PACKAGES += \
     chipinfo \
