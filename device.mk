@@ -56,6 +56,10 @@ PRODUCT_PACKAGES += \
     update_engine_sideload \
     update_verifier
 
+# There is no $(PRODUCT_OUT)/kernel to read the version and config from, the
+# stock boot.img is used as is.
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # API levels
 PRODUCT_SHIPPING_API_LEVEL := 35
 

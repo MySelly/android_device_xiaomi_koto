@@ -23,6 +23,41 @@ TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := cortex-a55
 TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a55
 
+# Boot image
+#
+# boot:        stock GKI kernel, no ramdisk (there is no init_boot either)
+# vendor_boot: PLATFORM fragment  = generic first stage ramdisk + vendor modules
+#              RECOVERY fragment  = recovery, loaded on top of PLATFORM
+# The bootloader loads PLATFORM alone for a normal boot, so the generic ramdisk
+# has to be merged into it. See build/tasks/vendor_boot.mk.
+BOARD_BOOT_HEADER_VERSION := 4
+BOARD_USES_GENERIC_KERNEL_IMAGE := true
+BOARD_RAMDISK_USE_LZ4 := true
+BOARD_KERNEL_PAGESIZE := 4096
+BOARD_KERNEL_BASE := 0x3fff8000
+BOARD_KERNEL_OFFSET := 0x00008000
+BOARD_RAMDISK_OFFSET := 0x26f08000
+BOARD_KERNEL_TAGS_OFFSET := 0x07c88000
+BOARD_DTB_OFFSET := 0x07c88000
+
+BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
+BOARD_MKBOOTIMG_ARGS += --kernel_offset $(BOARD_KERNEL_OFFSET)
+BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
+BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
+BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
+
+BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
+BOARD_BOOTCONFIG := \
+    kernel.rcu_nocbs=all \
+    kernel.rcutree.enable_rcu_lazy=1 \
+    kernel.rcupdate.rcu_cpu_stall_cputime=1
+
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT := true
+BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
+BOARD_MOVE_GSI_AVB_KEYS_TO_VENDOR_BOOT := true
+BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
+
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := taiko
 TARGET_NO_BOOTLOADER := true
@@ -30,6 +65,9 @@ TARGET_NO_BOOTLOADER := true
 # Display
 TARGET_SCREEN_DENSITY := 360
 TARGET_USES_VULKAN := true
+
+# Kernel
+include device/xiaomi/taiko-kernel/BoardConfigKernel.mk
 
 # OTA assert
 TARGET_OTA_ASSERT_DEVICE := taiko
