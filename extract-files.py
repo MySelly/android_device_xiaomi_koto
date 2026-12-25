@@ -1,0 +1,127 @@
+#!/usr/bin/env -S PYTHONPATH=../../../tools/extract-utils python3
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+from extract_utils.fixups_blob import blob_fixup, blob_fixups_user_type
+from extract_utils.fixups_lib import (
+    lib_fixups,
+    lib_fixups_user_type,
+)
+from extract_utils.main import ExtractUtils, ExtractUtilsModule
+
+namespace_imports = [
+    'device/xiaomi/taiko',
+    'hardware/mediatek',
+    'hardware/mediatek/libmtkperf_client',
+]
+
+
+# These exist in the source tree too, but only for /system (or in an unusable
+# form), so the blobs carry MODULE_SUFFIX=_vendor in proprietary-files.txt.
+def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
+    return f'{lib}_vendor' if partition == 'vendor' else None
+
+
+lib_fixups: lib_fixups_user_type = {
+    **lib_fixups,
+    (
+        'android.hardware.soundtrigger3-impl',
+        'libOpenCL',
+        'libbt-vendor',
+        'sound_trigger.primary.default',
+    ): lib_fixup_vendor_suffix,
+}
+
+# The stock vendor image mixes several versions of the same AIDL interface.
+# Soong allows only one version per dependency tree, so the blobs are moved to
+# the version the source libraries use. Frozen AIDL versions are add-only, and
+# every symbol these blobs import has the same size in both versions.
+AIDL = 'android.hardware.'
+
+
+def aidl_fixup(*bumps: tuple[str, str, str]) -> blob_fixup:
+    fixup = blob_fixup()
+    for name, old, new in bumps:
+        fixup = fixup.replace_needed(
+            f'{AIDL}{name}-V{old}-ndk.so',
+            f'{AIDL}{name}-V{new}-ndk.so',
+        )
+    return fixup
+
+
+blob_fixups: blob_fixups_user_type = {
+    'vendor/lib64/android.hardware.audio.core-impl-mediatek.so': blob_fixup()
+        .add_needed('libaudioutils_shim.so'),
+    # hardware/mediatek builds services with the stock file names
+    'vendor/etc/init/memtrack-taiko.rc': blob_fixup()
+        .regex_replace('memtrack-service.mediatek', 'memtrack-service.taiko'),
+    'vendor/etc/init/thermal-mediatek.rc': blob_fixup()
+        .regex_replace('thermal-service.mediatek', 'thermal-service.taiko'),
+    # Uses RefBase without linking to it
+    'vendor/lib64/libmorpho_video_stabilizer.so': blob_fixup()
+        .add_needed('libutils.so'),
+    'vendor/lib64/libnir_neon_driver_ndk.mtk.vndk.so': blob_fixup()
+        .fix_soname(),
+    'vendor/lib64/libspeech_enh_lib.so': blob_fixup()
+        .fix_soname(),
+    # The libnativewindow that vendor modules are checked against has no versions
+    'vendor/lib64/libMiVideoFilter.so': blob_fixup()
+        .clear_symbol_version('AHardwareBuffer_allocate')
+        .clear_symbol_version('AHardwareBuffer_describe')
+        .clear_symbol_version('AHardwareBuffer_lockPlanes')
+        .clear_symbol_version('AHardwareBuffer_release')
+        .clear_symbol_version('AHardwareBuffer_unlock'),
+    'vendor/lib64/libTrueSight.so': blob_fixup()
+        .clear_symbol_version('AHardwareBuffer_allocate')
+        .clear_symbol_version('AHardwareBuffer_describe')
+        .clear_symbol_version('AHardwareBuffer_lock')
+        .clear_symbol_version('AHardwareBuffer_lockPlanes')
+        .clear_symbol_version('AHardwareBuffer_release')
+        .clear_symbol_version('AHardwareBuffer_unlock'),
+    'vendor/lib64/libtflite_mtk.so': blob_fixup()
+        .clear_symbol_version('AHardwareBuffer_allocate')
+        .clear_symbol_version('AHardwareBuffer_lock')
+        .clear_symbol_version('AHardwareBuffer_release')
+        .clear_symbol_version('AHardwareBuffer_unlock'),
+    'vendor/lib64/mt6789/libneuron_adapter_mgvi.so': blob_fixup()
+        .clear_symbol_version('AHardwareBuffer_describe')
+        .clear_symbol_version('AHardwareBuffer_lock')
+        .clear_symbol_version('AHardwareBuffer_unlock'),
+    'vendor/lib64/hw/audio.primary.mediatek.so': aidl_fixup(('audio.effect', '2', '3'), ('bluetooth.audio', '4', '5')),
+    'vendor/lib64/libpowerhal.so': aidl_fixup(('bluetooth.audio', '4', '5')),
+    'vendor/lib64/mt6789/libmtkcam_hal_aidl_common.so': aidl_fixup(('camera.common', '2', '1')),
+    'vendor/lib64/mt6789/libmtkcam_grallocutils.so': aidl_fixup(('graphics.common', '5', '7')),
+    (
+        'vendor/bin/hw/mt6789/android.hardware.graphics.allocator-V2-service-mediatek.mt6789',
+        'vendor/lib/hw/mt6789/mapper.mediatek.so',
+        'vendor/lib/libgpud.so',
+        'vendor/lib/vendor.mediatek.hardware.pq_aidl-V7-ndk.so',
+        'vendor/lib64/hw/hwcomposer.mtk_common.so',
+        'vendor/lib64/hw/mt6789/android.hardware.graphics.allocator-V2-mediatek.so',
+        'vendor/lib64/hw/mt6789/mapper.mediatek.so',
+        'vendor/lib64/libcodec2_fsr.so',
+        'vendor/lib64/libcodec2_vpp_AIMEMC_plugin.so',
+        'vendor/lib64/libcodec2_vpp_AISR_plugin.so',
+        'vendor/lib64/libgpud.so',
+        'vendor/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so',
+        'vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so',
+    ): aidl_fixup(('graphics.common', '6', '7')),
+    (
+        'vendor/lib64/hw/mt6789/vendor.mediatek.hardware.pq_aidl-impl.so',
+        'vendor/lib64/mt6789/libcam.utils.sensorprovider.so',
+    ): aidl_fixup(('sensors', '2', '3')),
+}  # fmt: skip
+
+module = ExtractUtilsModule(
+    'taiko',
+    'xiaomi',
+    blob_fixups=blob_fixups,
+    lib_fixups=lib_fixups,
+    namespace_imports=namespace_imports,
+)
+
+if __name__ == '__main__':
+    utils = ExtractUtils.device(module)
+    utils.run()

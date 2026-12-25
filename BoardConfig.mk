@@ -138,6 +138,9 @@ TARGET_RECOVERY_DEFAULT_ROTATION := ROTATION_DOWN
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.mt6789
 TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
 
+# Security patch level (stock OS3.0.305.0.WOVMIXM vendor)
+VENDOR_SECURITY_PATCH := 2026-06-05
+
 # API level the board first shipped with, as on the stock firmware
 BOARD_SHIPPING_API_LEVEL := 31
 
@@ -163,3 +166,6 @@ BOARD_AVB_VBMETA_VENDOR_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
 BOARD_AVB_VBMETA_VENDOR_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX_LOCATION := 4
+
+# Inherit the proprietary files
+include vendor/xiaomi/taiko/BoardConfigVendor.mk

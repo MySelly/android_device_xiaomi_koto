@@ -76,6 +76,19 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_PACKAGES += \
     fastbootd
 
+# MediaTek libraries built from source
+PRODUCT_PACKAGES += \
+    chipinfo \
+    libaedv \
+    libladder \
+    libmtkperf_client_vendor \
+    libperfctl_vendor \
+    libpowerhalwrap_vendor
+
+# Public vendor libraries
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt
+
 # Rootdir
 PRODUCT_PACKAGES += \
     fstab.enableswap \
@@ -105,3 +118,6 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # USB (init.mt6789.usb.rc is ours)
 $(call soong_config_set_bool,mediatek_gadget,use_custom_usb_gadget_rc,true)
+
+# Inherit the proprietary files
+$(call inherit-product, vendor/xiaomi/taiko/taiko-vendor.mk)
