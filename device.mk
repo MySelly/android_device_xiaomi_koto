@@ -63,6 +63,27 @@ PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 # API levels
 PRODUCT_SHIPPING_API_LEVEL := 35
 
+# Audio (AOSP effects named in audio_effects_config.xml, the other ones are blobs)
+PRODUCT_PACKAGES += \
+    libbassboostsw \
+    libbundleaidl \
+    libdownmixaidl \
+    libdynamicsprocessingaidl \
+    libenvreverbsw \
+    libequalizersw \
+    liberasersw \
+    libextensioneffect \
+    libhapticgeneratoraidl \
+    libloudnessenhanceraidl \
+    libpresetreverbsw \
+    libreverbaidl \
+    libvirtualizersw \
+    libvisualizeraidl \
+    libvolumesw
+
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/audio/,$(TARGET_COPY_OUT_VENDOR)/etc)
+
 # Boot control (the running system uses the stock service)
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.mediatek_recovery \

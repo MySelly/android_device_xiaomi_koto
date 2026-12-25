@@ -23,6 +23,9 @@ TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := cortex-a55
 TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a55
 
+# Audio
+AUDIOSERVER_MULTILIB := 64
+
 # Boot image
 #
 # boot:        stock GKI kernel, no ramdisk (there is no init_boot either)
