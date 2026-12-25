@@ -127,6 +127,12 @@ BOARD_VENDOR := xiaomi
 TARGET_BOARD_PLATFORM := mt6789
 TARGET_BOARD_PLATFORM_GPU := mali-g57
 
+# Properties
+TARGET_PRODUCT_PROP += $(DEVICE_PATH)/configs/props/product.prop
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/configs/props/system.prop
+TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/configs/props/system_ext.prop
+TARGET_VENDOR_PROP += $(DEVICE_PATH)/configs/props/vendor.prop
+
 # Recovery (the panel is mounted upside down)
 TARGET_RECOVERY_DEFAULT_ROTATION := ROTATION_DOWN
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.mt6789

@@ -1,0 +1,32 @@
+# Bluetooth
+bluetooth.profile.a2dp.source.enabled=true
+bluetooth.profile.asha.central.enabled=true
+bluetooth.profile.avrcp.target.enabled=true
+bluetooth.profile.bas.client.enabled=true
+bluetooth.profile.gatt.enabled=true
+bluetooth.profile.hfp.ag.enabled=true
+bluetooth.profile.hid.device.enabled=true
+bluetooth.profile.hid.host.enabled=true
+bluetooth.profile.map.server.enabled=true
+bluetooth.profile.opp.enabled=true
+bluetooth.profile.pan.nap.enabled=true
+bluetooth.profile.pan.panu.enabled=true
+bluetooth.profile.pbap.server.enabled=true
+
+# Bluetooth LE audio is off on the stock firmware
+bluetooth.profile.bap.broadcast.assist.enabled=false
+bluetooth.profile.bap.broadcast.source.enabled=false
+bluetooth.profile.bap.unicast.client.enabled=false
+bluetooth.profile.ccp.server.enabled=false
+bluetooth.profile.csip.set_coordinator.enabled=false
+bluetooth.profile.hap.client.enabled=false
+bluetooth.profile.mcp.server.enabled=false
+bluetooth.profile.vcp.controller.enabled=false
+
+# Dalvik (background compilation stays on four of the six A55 cores)
+dalvik.vm.background-dex2oat-cpu-set=0,1,2,3
+dalvik.vm.image-dex2oat-cpu-set=0,1,2,3
+dalvik.vm.dex2oat-threads=4
+
+# Remote key provisioning
+remote_provisioning.hostname=remoteprovisioning.googleapis.com

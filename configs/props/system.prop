@@ -1,0 +1,13 @@
+# FUSE
+persist.sys.fuse.passthrough.enable=true
+
+# Media
+media.stagefright.thumbnail.prefer_hw_codecs=true
+
+# USB
+ro.sys.usb.storage.type=mtp
+
+# Wi-Fi
+wifi.direct.interface=p2p0
+wifi.interface=wlan0
+wifi.tethering.interface=ap0
