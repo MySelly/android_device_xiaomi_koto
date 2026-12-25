@@ -1,0 +1,84 @@
+# LineageOS 23.2 for the Xiaomi Redmi Pad 2 (taiko)
+
+**Status (2026-12-26): no complete build yet, never booted.** Soong and Kati pass
+and the build got to 99 % before it stopped on blob ELF checks, which are fixed
+now. `vendor_boot.img` and the OTA package have not been produced so far, and
+nothing has been tried on the tablet.
+
+| | |
+|---|---|
+| SoC | MediaTek MT6789 (Helio G100 class), 2x A76 + 6x A55, Mali-G57 |
+| Panel | 2560x1600, 90 Hz, 360 dpi, mounted upside down |
+| Modem / GNSS | none, Wi-Fi only |
+| Kernel | stock GKI `6.12.30-android16-5`, prebuilt (no public source) |
+| TEE | MiTEE, KeyMint 4 |
+| Blobs | `OS3.0.305.0.WOVMIXM` (Global, Android 16) |
+| Layout | virtual A/B, dynamic partitions, no init_boot |
+
+## Boot images
+
+`boot` is the stock GKI kernel without a ramdisk. The bootloader loads only the
+PLATFORM fragment of `vendor_boot` for a normal boot, so that fragment has to
+contain the generic ramdisk as well; `build/tasks/vendor_boot.mk` merges it in.
+In recovery the RECOVERY fragment is unpacked on top of it.
+
+Kernel, modules and dtbo come from `device/xiaomi/taiko-kernel`.
+
+## Building
+
+    . build/envsetup.sh
+    lunch lineage_taiko-bp4a-userdebug
+    m vendorbootimage      # quick check of the riskiest part
+    mka bacon
+
+To regenerate `vendor/xiaomi/taiko`, run `./extract-files.py <unpacked stock dump>`.
+
+## First boot, step by step
+
+Requirements: unlocked bootloader and the OS3.0.305.0 firmware in **both**
+slots. The OTA package deliberately contains no firmware (preloader, lk, tee...):
+flashing an older preloader or lk over a newer one can brick the tablet.
+Know how to get back to stock before you start.
+
+1. Recovery. Flash `vbmeta`, `vbmeta_system`, `vbmeta_vendor`, `boot`, `dtbo` and
+   `vendor_boot` from the build and boot into recovery. Check display, touch, adb.
+2. Our system on the stock vendor. A GSI is known to boot with the stock vendor,
+   so with stock `boot`/`vendor_boot`/`vendor`/`*_dlkm` and verification disabled
+   in `vbmeta`, flash only `system`, `system_ext` and `product` from fastbootd.
+   If this boots, later failures are in our vendor, vendor_boot or modules.
+3. The full package: sideload the zip from our recovery.
+
+Format data when coming from stock. The platform security patch of bp4a is older
+than the stock one (2026-10-01), and KeyMint refuses keys from a newer patch
+level. Skipping this looks like a hang on the boot animation or an endless boot.
+
+If it does not boot, collect `/sys/fs/pstore` from recovery right after the
+failed boot, and `adb logcat -b all` if adb comes up. Points to look at first:
+
+- `wait_for_prop keystore.module_hash.sent true`: KeyMint did not start
+- a panic in `metis`: see the kernel tree's README
+- `avc: denied`: some stock wakeup/sysfs labels were left out on purpose. To tell
+  a policy problem from another one, add
+  `BOARD_BOOTCONFIG += androidboot.selinux=permissive` to a userdebug build,
+  for testing only.
+
+## What was checked
+
+- every blob dependency is satisfied by a blob or a source module, and blob
+  symbols resolve against the libraries of an official LineageOS 23.2 build
+  (libraries absent from that build could not be compared)
+- vendor sepolicy compiles with checkpolicy, neverallows included
+- the VINTF manifest against the framework matrices (own script, not checkvintf)
+- the overlays with aapt2, XML files with xmllint
+- the build system's own `check_elf_file` on all blobs
+
+Not checked: the finished images, and all hardware functions.
+
+## Known gaps
+
+- Widevine and the vendor CAS APEX are not included
+- Xiaomi extras (stylus/keyboard features, Dolby UI, MIUI camera) are not included
+- `libaudioutils_shim` (from `hardware/lineage/compat`) replaces a function that
+  Android 16 QPR2 removed from libaudioutils. The stock audio HAL has not been
+  run with it yet
+- images are signed with the public AVB test key: never relock the bootloader
