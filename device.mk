@@ -155,6 +155,22 @@ PRODUCT_PACKAGES += \
     libperfctl_vendor \
     libpowerhalwrap_vendor
 
+# Overlays
+PRODUCT_ENFORCE_RRO_TARGETS := *
+
+PRODUCT_PACKAGES += \
+    FrameworksResOverlayTaiko \
+    PowerOffAlarmOverlayTaiko \
+    SettingsResOverlayTaiko \
+    TetheringResOverlayTaiko \
+    WifiResOverlayTaiko
+
+$(call inherit-product, hardware/mediatek/overlay/mssi.mk)
+
+# Display configuration (brightness to nits mapping)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/displayconfig/display_id_4627039422300187648.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4627039422300187648.xml
+
 # Power off alarm
 PRODUCT_PACKAGES += \
     PowerOffAlarm

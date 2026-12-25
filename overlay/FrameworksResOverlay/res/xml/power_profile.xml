@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<device name="Android">
+    <item name="ambient.on">0.1</item>
+    <item name="screen.on">0.1</item>
+    <item name="screen.full">1364.76</item>
+    <item name="bluetooth.active">17.42</item>
+    <item name="bluetooth.on">0.51</item>
+    <item name="wifi.on">1.03</item>
+    <item name="wifi.active">115.71</item>
+    <item name="wifi.scan">46.33</item>
+    <item name="audio">32.19</item>
+    <item name="video">45.78</item>
+    <item name="camera.avg">308.65</item>
+    <array name="cpu.active">
+        <value>0.1</value>
+    </array>
+    <array name="cpu.clusters.cores">
+        <value>6</value>
+        <value>2</value>
+    </array>
+    <array name="cpu.core_speeds.cluster0">
+        <value>2000000</value>
+        <value>1900000</value>
+        <value>1800000</value>
+        <value>1700000</value>
+        <value>1600000</value>
+        <value>1500000</value>
+        <value>1450000</value>
+        <value>1400000</value>
+        <value>1350000</value>
+        <value>1300000</value>
+        <value>1250000</value>
+        <value>1200000</value>
+        <value>1150000</value>
+        <value>1100000</value>
+        <value>1050000</value>
+        <value>1000000</value>
+        <value>950000</value>
+        <value>900000</value>
+        <value>850000</value>
+        <value>800000</value>
+        <value>750000</value>
+        <value>700000</value>
+        <value>650000</value>
+        <value>500000</value>
+    </array>
+    <array name="cpu.core_speeds.cluster1">
+        <value>2200000</value>
+        <value>2100000</value>
+        <value>2000000</value>
+        <value>1900000</value>
+        <value>1800000</value>
+        <value>1700000</value>
+        <value>1600000</value>
+        <value>1500000</value>
+        <value>1400000</value>
+        <value>1300000</value>
+        <value>1200000</value>
+        <value>1100000</value>
+        <value>1000000</value>
+        <value>900000</value>
+        <value>800000</value>
+        <value>725000</value>
+    </array>
+    <array name="cpu.core_power.cluster0">
+        <value>70.94</value>
+        <value>70.77</value>
+        <value>70.57</value>
+        <value>68.77</value>
+        <value>68.75</value>
+        <value>53.33</value>
+        <value>55.77</value>
+        <value>52.7</value>
+        <value>51.37</value>
+        <value>49.54</value>
+        <value>48.77</value>
+        <value>47.24</value>
+        <value>46.42</value>
+        <value>46.95</value>
+        <value>45.4</value>
+        <value>44.73</value>
+        <value>44.64</value>
+        <value>43.86</value>
+        <value>42.22</value>
+        <value>41.44</value>
+        <value>39.82</value>
+        <value>38.4</value>
+        <value>37.64</value>
+        <value>36.25</value>
+    </array>
+    <array name="cpu.core_power.cluster1">
+        <value>175.65</value>
+        <value>162.04</value>
+        <value>149.32</value>
+        <value>139.51</value>
+        <value>130.37</value>
+        <value>116.76</value>
+        <value>113.15</value>
+        <value>105.05</value>
+        <value>101.23</value>
+        <value>94.06</value>
+        <value>87.29</value>
+        <value>81.16</value>
+        <value>78.35</value>
+        <value>75.7</value>
+        <value>66.77</value>
+        <value>63.63</value>
+    </array>
+    <item name="cpu.idle">12.88</item>
+    <array name="memory.bandwidths">
+        <value>22.7</value>
+    </array>
+    <item name="battery.capacity">9000</item>
+    <item name="wifi.controller.idle">0</item>
+    <item name="wifi.controller.rx">0</item>
+    <item name="wifi.controller.tx">0</item>
+    <item name="wifi.controller.voltage">0</item>
+    <array name="wifi.batchedscan">
+        <value>.0002</value>
+        <value>.002</value>
+        <value>.02</value>
+        <value>.2</value>
+        <value>2</value>
+    </array>
+</device>
