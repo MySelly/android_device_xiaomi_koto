@@ -127,6 +127,11 @@ BOARD_VENDOR := xiaomi
 TARGET_BOARD_PLATFORM := mt6789
 TARGET_BOARD_PLATFORM_GPU := mali-g57
 
+# Recovery (the panel is mounted upside down)
+TARGET_RECOVERY_DEFAULT_ROTATION := ROTATION_DOWN
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.mt6789
+TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
+
 # API level the board first shipped with, as on the stock firmware
 BOARD_SHIPPING_API_LEVEL := 31
 

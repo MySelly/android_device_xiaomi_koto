@@ -72,6 +72,10 @@ PRODUCT_ENABLE_UFFD_GC := true
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
+# Fastbootd
+PRODUCT_PACKAGES += \
+    fastbootd
+
 # Rootdir
 PRODUCT_PACKAGES += \
     fstab.enableswap \
