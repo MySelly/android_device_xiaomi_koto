@@ -1,0 +1,2 @@
+# Set from vendor/build.prop
+set_prop(vendor_init, vendor_mtk_graphics_hwc_latch_unsignaled_prop)

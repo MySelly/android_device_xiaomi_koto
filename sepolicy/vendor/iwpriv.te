@@ -1,0 +1,9 @@
+type iwpriv, domain;
+type iwpriv_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(iwpriv)
+
+# Private Wi-Fi driver commands, used for the SAR power table
+allow iwpriv self:capability { net_admin net_raw };
+allow iwpriv self:udp_socket { create ioctl };
+allowxperm iwpriv self:udp_socket ioctl priv_sock_ioctls;

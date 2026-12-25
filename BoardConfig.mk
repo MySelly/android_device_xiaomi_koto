@@ -144,6 +144,10 @@ TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
 # Security patch level (stock OS3.0.305.0.WOVMIXM vendor)
 VENDOR_SECURITY_PATCH := 2026-06-05
 
+# SELinux
+include device/mediatek/sepolicy_vndr/SEPolicy.mk
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+
 # API level the board first shipped with, as on the stock firmware
 BOARD_SHIPPING_API_LEVEL := 31
 

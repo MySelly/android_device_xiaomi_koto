@@ -1,0 +1,3 @@
+# The service moved from HIDL to AIDL
+binder_use(mtk_hal_nwk_opt)
+hal_attribute_service(hal_nwk_opt, mtk_hal_nwk_opt_service)
