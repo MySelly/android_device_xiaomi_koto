@@ -1,0 +1,28 @@
+import /vendor/etc/init/hw/init.mtkgki.rc
+
+on init
+    mkdir /mnt/media_rw/usbotg 0700 media_rw media_rw
+    mkdir /storage/usbotg 0700 root root
+
+on post-fs-data
+    mkdir /data/vendor/camera 0777 system camera
+    mkdir /data/vendor/camera/mfnr 0777 system camera
+
+    chown system system /proc/smb/ScreenComm
+    chmod 0660 /proc/smb/ScreenComm
+
+on property:sys.boot_completed=1
+    write /proc/sys/vm/watermark_scale_factor 50
+
+# Wi-Fi transmit power (SAR) states
+on property:vendor.sysctl.tx=1
+    exec /vendor/bin/iwpriv wlan0 driver "SET_PWR_CTRL MySar 1"
+
+on property:vendor.sysctl.tx=2
+    exec /vendor/bin/iwpriv wlan0 driver "SET_PWR_CTRL MySar 2"
+
+on property:vendor.sysctl.tx=3
+    exec /vendor/bin/iwpriv wlan0 driver "SET_PWR_CTRL MySar 3"
+
+on property:vendor.sysctl.tx=4
+    exec /vendor/bin/iwpriv wlan0 driver "SET_PWR_CTRL MySar 4"

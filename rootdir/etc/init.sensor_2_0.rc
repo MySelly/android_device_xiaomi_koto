@@ -1,0 +1,3 @@
+on post-fs-data
+    # Sensor calibration
+    mkdir /data/vendor/sensor 0774 system system
