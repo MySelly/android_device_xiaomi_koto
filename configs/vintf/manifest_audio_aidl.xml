@@ -2,8 +2,10 @@
      SPDX-FileCopyrightText: The LineageOS Project
      SPDX-License-Identifier: Apache-2.0
 
-     android.hardware.audio.service-aidl.mediatek. The name of the stock fragment
-     is also used by the AOSP example service, so it is declared here instead.
+     HALs of android.hardware.audio.service-aidl.mediatek. The names of the stock
+     fragments (android.hardware.audio.service-aidl.xml, bluetooth_audio.xml) are
+     also used by the AOSP example services, so they are declared here instead.
+     Without IBluetoothAudioProviderFactory there is no sound over A2DP.
 -->
 <manifest version="9.0" type="device">
     <hal format="aidl">
@@ -18,5 +20,10 @@
         <name>android.hardware.audio.effect</name>
         <version>3</version>
         <fqname>IFactory/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.bluetooth.audio</name>
+        <version>5</version>
+        <fqname>IBluetoothAudioProviderFactory/default</fqname>
     </hal>
 </manifest>
