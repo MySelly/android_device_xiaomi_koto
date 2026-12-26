@@ -17,7 +17,16 @@ persist.log.tag.BLASTBufferQueue=S
 persist.log.tag.BluetoothAdapterService=E
 persist.log.tag.SurfaceControl=S
 persist.log.tag.WifiVendorHal=E
+persist.log.tag.hwcomposer=W
+persist.log.tag.libPowerHal=W
+persist.log.tag.mtkpower=W
+persist.log.tag.mtkpower@impl=W
+persist.log.tag.mtkpower_client=W
+persist.log.tag.mtkpower_cus=W
 persist.log.tag.statsd=S
+# Only the "Failed to get metadata" lines of the stock mapper use this tag,
+# the real one is SurfaceFlinger
+persist.log.tag.surfaceflinger=S
 
 # Media
 media.stagefright.thumbnail.prefer_hw_codecs=true
