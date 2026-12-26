@@ -8,11 +8,8 @@ ro.audio.monitorRotation=true
 ro.audio.spatializer_enabled=true
 ro.vendor.audio.device.db=DB_XM
 ro.vendor.audio.device.dbcom=dolby_common
-ro.vendor.audio.dolby.dax.support=true
-ro.vendor.audio.dolby.dax.version=DAX3_3.13.0.9_r1
 ro.vendor.audio.spk.stereo=false
 ro.vendor.audio_para_version=O84-AudioParam-V02-20251015
-ro.vendor.dolby.dax.version=DAX3_3.13.0.9_r1
 ro.vendor.mtk_hifiaudio_support=1
 ro.vendor.soundtrigger.dfs.support=1
 

@@ -1,3 +1,8 @@
+# Dolby: crDroid gives these a system label, vendor/build.prop may not set them
+ro.vendor.audio.dolby.dax.support=true
+ro.vendor.audio.dolby.dax.version=DAX3_3.13.0.9_r1
+ro.vendor.dolby.dax.version=DAX3_3.13.0.9_r1
+
 # FUSE
 persist.sys.fuse.passthrough.enable=true
 
