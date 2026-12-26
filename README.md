@@ -1,9 +1,13 @@
 # LineageOS 23.2 for the Xiaomi Redmi Pad 2 (taiko)
 
-**Status (2026-12-26): no complete build yet, never booted.** Soong and Kati pass
-and the build got to 99 % before it stopped on blob ELF checks, which are fixed
-now. `vendor_boot.img` and the OTA package have not been produced so far, and
-nothing has been tried on the tablet.
+**Status (2026-12-26): Android boots, SELinux enforcing.** Used by hand on the third
+build and working: Wi-Fi, hotspot, Bluetooth connections, SD card, touch, GPU, 90 Hz,
+speaker, microphone, both cameras, charging, screen off/on, rotation. Suspend drain
+and the pen are not tested by use.
+
+Changed after that build and not tested yet: the `metis` modules are loaded (see the
+kernel tree's README), the light sensor, charging control, and sound over Bluetooth
+(it was silent: the `IBluetoothAudioProviderFactory` VINTF entry was missing).
 
 | | |
 |---|---|
@@ -35,10 +39,13 @@ To regenerate `vendor/xiaomi/taiko`, run `./extract-files.py <unpacked stock dum
 
 ## First boot, step by step
 
-Requirements: unlocked bootloader and the OS3.0.305.0 firmware in **both**
-slots. The OTA package deliberately contains no firmware (preloader, lk, tee...):
-flashing an older preloader or lk over a newer one can brick the tablet.
-Know how to get back to stock before you start.
+Requirements: unlocked bootloader. The OTA package contains the OS3.0.305.0
+firmware (preloader, lk, tee...) and writes it to the slot it installs to, as the
+stock OTA does: the other slot can still hold Android 15 firmware. The
+version fields in the lk and tee certificates are the same in OS2.0.206.0,
+OS3.0.304.0 and OS3.0.305.0 (the preloader's was not compared). Compare them again
+before putting this over a newer firmware, and update `proprietary-firmware.txt`
+together with the blobs. Know how to get back to stock before you start.
 
 1. Recovery. Flash `vbmeta`, `vbmeta_system`, `vbmeta_vendor`, `boot`, `dtbo` and
    `vendor_boot` from the build and boot into recovery. Check display, touch, adb.
@@ -48,9 +55,8 @@ Know how to get back to stock before you start.
    If this boots, later failures are in our vendor, vendor_boot or modules.
 3. The full package: sideload the zip from our recovery.
 
-Format data when coming from stock. The platform security patch of bp4a is older
-than the stock one (2026-10-01), and KeyMint refuses keys from a newer patch
-level. Skipping this looks like a hang on the boot animation or an endless boot.
+Format data when coming from stock, its encryption keys cannot be used here.
+Skipping this looks like a hang on the boot animation or an endless boot.
 
 If it does not boot, collect `/sys/fs/pstore` from recovery right after the
 failed boot, and `adb logcat -b all` if adb comes up. Points to look at first:
@@ -72,13 +78,31 @@ failed boot, and `adb logcat -b all` if adb comes up. Points to look at first:
 - the overlays with aapt2, XML files with xmllint
 - the build system's own `check_elf_file` on all blobs
 
-Not checked: the finished images, and all hardware functions.
+Hardware functions: see the status at the top.
+
+## Hardware and regional variants
+
+One build is meant for all taiko tablets. Only one with the `taiko_gl_nonsar` SKU,
+a BOE panel and the Southchip charger was at hand; the rest follows from the stock
+image and is untested.
+
+| | Variants |
+|---|---|
+| Panel, touch | BOE and TM (Novatek), Huaxing (Focaltech) |
+| Charger, Type-C | Southchip, Nuvolta, Silergy |
+| Speaker amplifier | fs1815, rt5512, sia81xx |
+| Model number | 25040RP0AC (cn), AE (eea), AG (gl_nonsar, gl_kidsar), AL (gl), AI (in) |
+
+The bootloader reports the SKU in `ro.boot.product.hardware.sku`;
+`configs/props/odm.prop` loads the matching file of `configs/props/sku`.
 
 ## Known gaps
 
 - Widevine and the vendor CAS APEX are not included
 - Xiaomi extras (stylus/keyboard features, Dolby UI, MIUI camera) are not included
 - `libaudioutils_shim` (from `hardware/lineage/compat`) replaces a function that
-  Android 16 QPR2 removed from libaudioutils. The stock audio HAL has not been
-  run with it yet
+  Android 16 QPR2 removed from libaudioutils
+- there is no light sensor chip: `sensors.camera.light.so` emulates one with the
+  front camera, for automatic brightness
+- the stock `fpsgo` and MBrain services are not included
 - images are signed with the public AVB test key: never relock the bootloader
