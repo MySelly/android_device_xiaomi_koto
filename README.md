@@ -1,12 +1,10 @@
 # crDroid 17.0 (Android 17) for the Xiaomi Redmi Pad 2 (taiko)
 
-**Status (2026-12-26): not built and not tested on Android 17 yet.** This branch is
-the port of `lineage-23.2`, whose fourth build was used by hand on the tablet:
-Wi-Fi, hotspot, Bluetooth with sound, SD card, touch, GPU, 90 Hz, speaker,
-microphone, both cameras, charging, screen off/on and rotation worked there.
-
-Not tested on either version: the fixes for automatic brightness and for the CPU
-loop of the applist library, the charging limit, suspend drain, the pen.
+**Status (2026-12-26): boots Android 17 on the tablet.** SELinux is enforcing and
+Bluetooth sound works with SBC and LDAC. The other hardware worked on
+`lineage-23.2` and still has to be tried by hand here: speaker with Dolby,
+cameras and video, automatic brightness, Wi-Fi, hotspot, SD card, 90 Hz,
+charging limit, suspend drain, the pen.
 
 | | |
 |---|---|
@@ -29,10 +27,14 @@ Kernel, modules and dtbo come from `device/xiaomi/taiko-kernel`.
 
 ## Building
 
+    git -C packages/modules/Bluetooth apply "$PWD"/device/xiaomi/taiko/patches/packages_modules_Bluetooth.patch
     . build/envsetup.sh
     lunch lineage_taiko-cp2a-userdebug
     m vendorbootimage      # quick check of the riskiest part
     m bacon
+
+Without the Bluetooth patch, pausing or switching apps can cut Bluetooth sound.
+Apply it again after every `repo sync` that resets that repository.
 
 To regenerate `vendor/xiaomi/taiko`, run `./extract-files.py <unpacked stock dump>`.
 
