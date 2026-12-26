@@ -51,6 +51,9 @@ def aidl_fixup(*bumps: tuple[str, str, str]) -> blob_fixup:
     return fixup
 
 
+# The blobs keep tinyxml2::XMLDocument on the stack or inside their own objects,
+# and the class has grown since they were built (0x308 -> 0x370 bytes), so the
+# source libtinyxml2 writes past its end. libtinyxml2-v36 has the old layout.
 blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/android.hardware.audio.core-impl-mediatek.so': blob_fixup()
         .add_needed('libaudioutils_shim.so'),
@@ -89,8 +92,18 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('AHardwareBuffer_describe')
         .clear_symbol_version('AHardwareBuffer_lock')
         .clear_symbol_version('AHardwareBuffer_unlock'),
-    'vendor/lib64/hw/audio.primary.mediatek.so': aidl_fixup(('audio.effect', '2', '3'), ('bluetooth.audio', '4', '5')),
-    'vendor/lib64/libpowerhal.so': aidl_fixup(('bluetooth.audio', '4', '5')),
+    (
+        'vendor/lib64/hw/android.hardware.audio.effect.aidl-impl-mediatek.so',
+        'vendor/lib64/lib_power_applist.so',
+        'vendor/lib64/libpqxmlflagparser.so',
+        'vendor/lib64/libpqxmlparser.so',
+        'vendor/lib64/libsilkybrightnesscore.so',
+    ): blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
+    'vendor/lib64/hw/audio.primary.mediatek.so': aidl_fixup(('audio.effect', '2', '3'), ('bluetooth.audio', '4', '5'))
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
+    'vendor/lib64/libpowerhal.so': aidl_fixup(('bluetooth.audio', '4', '5'))
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
     'vendor/lib64/mt6789/libmtkcam_hal_aidl_common.so': aidl_fixup(('camera.common', '2', '1')),
     'vendor/lib64/mt6789/libmtkcam_grallocutils.so': aidl_fixup(('graphics.common', '5', '7')),
     (
@@ -98,7 +111,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/hw/mt6789/mapper.mediatek.so',
         'vendor/lib/libgpud.so',
         'vendor/lib/vendor.mediatek.hardware.pq_aidl-V7-ndk.so',
-        'vendor/lib64/hw/hwcomposer.mtk_common.so',
         'vendor/lib64/hw/mt6789/android.hardware.graphics.allocator-V2-mediatek.so',
         'vendor/lib64/hw/mt6789/mapper.mediatek.so',
         'vendor/lib64/libcodec2_fsr.so',
@@ -108,10 +120,11 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so',
         'vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so',
     ): aidl_fixup(('graphics.common', '6', '7')),
-    (
-        'vendor/lib64/hw/mt6789/vendor.mediatek.hardware.pq_aidl-impl.so',
-        'vendor/lib64/mt6789/libcam.utils.sensorprovider.so',
-    ): aidl_fixup(('sensors', '2', '3')),
+    'vendor/lib64/hw/hwcomposer.mtk_common.so': aidl_fixup(('graphics.common', '6', '7'))
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
+    'vendor/lib64/mt6789/libcam.utils.sensorprovider.so': aidl_fixup(('sensors', '2', '3')),
+    'vendor/lib64/hw/mt6789/vendor.mediatek.hardware.pq_aidl-impl.so': aidl_fixup(('sensors', '2', '3'))
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
