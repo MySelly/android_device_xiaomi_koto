@@ -1133,6 +1133,7 @@ vendor/firmware/txpowerctrl.cfg
 vendor/lib64/android.hardware.power-service-mediatek.so
 vendor/lib64/hw/vendor.mediatek.hardware.mtkpower-aidl-impl.so
 vendor/lib64/lib_power_applist.so
+vendor/lib64/libperfctl_vendor.so:vendor/lib64/libperfctl_mt6789.so;FIX_SONAME
 vendor/lib64/libpower_timer.so
 vendor/lib64/libpowerhal.so
 vendor/lib64/vendor.mediatek.hardware.mtkpower-V1-ndk.so

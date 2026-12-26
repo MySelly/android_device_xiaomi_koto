@@ -152,7 +152,6 @@ PRODUCT_PACKAGES += \
     libaedv \
     libladder \
     libmtkperf_client_vendor \
-    libperfctl_vendor \
     libpowerhalwrap_vendor
 
 # Overlays

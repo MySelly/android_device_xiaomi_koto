@@ -92,9 +92,14 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('AHardwareBuffer_describe')
         .clear_symbol_version('AHardwareBuffer_lock')
         .clear_symbol_version('AHardwareBuffer_unlock'),
+    # hardware/mediatek installs an empty stub as libperfctl_vendor.so. Its
+    # xgfGetFPS() returns at once where the stock one waits, and this library
+    # calls it in a loop, so point it to the stock copy.
+    'vendor/lib64/lib_power_applist.so': blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so')
+        .binary_regex_replace(b'libperfctl_vendor\\.so', b'libperfctl_mt6789.so'),
     (
         'vendor/lib64/hw/android.hardware.audio.effect.aidl-impl-mediatek.so',
-        'vendor/lib64/lib_power_applist.so',
         'vendor/lib64/libpqxmlflagparser.so',
         'vendor/lib64/libpqxmlparser.so',
         'vendor/lib64/libsilkybrightnesscore.so',
