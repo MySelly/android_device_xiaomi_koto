@@ -48,7 +48,4 @@
         <version>7</version>
         <fqname>IPictureQuality_AIDL/default</fqname>
     </hal>
-    <sepolicy>
-        <version>202504</version>
-    </sepolicy>
 </manifest>
