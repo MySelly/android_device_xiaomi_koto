@@ -5,6 +5,7 @@ allow hal_sensors_default fwk_camera_service:service_manager find;
 binder_call(hal_sensors_default, cameraserver)
 binder_call(cameraserver, hal_sensors_default)
 get_prop(hal_sensors_default, camera_config_prop)
+hal_client_domain(hal_sensors_default, hal_graphics_allocator)
 allow hal_sensors_default hal_graphics_allocator_default_tmpfs:file { read write };
 allow hal_sensors_default proc_perfmgr:dir search;
 allow hal_sensors_default proc_perfmgr:file { ioctl open read };
