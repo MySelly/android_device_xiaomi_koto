@@ -1,13 +1,12 @@
-# LineageOS 23.2 for the Xiaomi Redmi Pad 2 (taiko)
+# crDroid 17.0 (Android 17) for the Xiaomi Redmi Pad 2 (taiko)
 
-**Status (2026-12-26): Android boots, SELinux enforcing.** Used by hand on the third
-build and working: Wi-Fi, hotspot, Bluetooth connections, SD card, touch, GPU, 90 Hz,
-speaker, microphone, both cameras, charging, screen off/on, rotation. Suspend drain
-and the pen are not tested by use.
+**Status (2026-12-26): not built and not tested on Android 17 yet.** This branch is
+the port of `lineage-23.2`, whose fourth build was used by hand on the tablet:
+Wi-Fi, hotspot, Bluetooth with sound, SD card, touch, GPU, 90 Hz, speaker,
+microphone, both cameras, charging, screen off/on and rotation worked there.
 
-Changed after that build and not tested yet: the `metis` modules are loaded (see the
-kernel tree's README), the light sensor, charging control, and sound over Bluetooth
-(it was silent: the `IBluetoothAudioProviderFactory` VINTF entry was missing).
+Not tested on either version: the fixes for automatic brightness and for the CPU
+loop of the applist library, the charging limit, suspend drain, the pen.
 
 | | |
 |---|---|
@@ -31,9 +30,9 @@ Kernel, modules and dtbo come from `device/xiaomi/taiko-kernel`.
 ## Building
 
     . build/envsetup.sh
-    lunch lineage_taiko-bp4a-userdebug
+    lunch lineage_taiko-cp2a-userdebug
     m vendorbootimage      # quick check of the riskiest part
-    mka bacon
+    m bacon
 
 To regenerate `vendor/xiaomi/taiko`, run `./extract-files.py <unpacked stock dump>`.
 
@@ -71,14 +70,14 @@ failed boot, and `adb logcat -b all` if adb comes up. Points to look at first:
 ## What was checked
 
 - every blob dependency is satisfied by a blob or a source module, and blob
-  symbols resolve against the libraries of an official LineageOS 23.2 build
-  (libraries absent from that build could not be compared)
+  symbols resolve against the libraries of an official LineageOS 24.0 build
+  of another device (libraries absent from that build could not be compared)
 - vendor sepolicy compiles with checkpolicy, neverallows included
 - the VINTF manifest against the framework matrices (own script, not checkvintf)
 - the overlays with aapt2, XML files with xmllint
-- the build system's own `check_elf_file` on all blobs
 
-Hardware functions: see the status at the top.
+These checks ran on the sources, not in a build. Hardware functions: see the
+status at the top.
 
 ## Hardware and regional variants
 
@@ -104,5 +103,7 @@ The bootloader reports the SKU in `ro.boot.product.hardware.sku`;
   Android 16 QPR2 removed from libaudioutils
 - there is no light sensor chip: `sensors.camera.light.so` emulates one with the
   front camera, for automatic brightness
+- the audio effect libraries are the stock ones, renamed with `-mt6789`: they share
+  AIDL structures with the stock audio service, so the source-built ones do not fit
 - the stock `fpsgo` and MBrain services are not included
 - images are signed with the public AVB test key: never relock the bootloader

@@ -1,5 +1,3 @@
 hal_client_domain(hal_audio_default, hal_aidl_dms)
 
-allow hal_audio_default mtk_hal_audio_service:service_manager { add find };
-
 allow hal_audio_default audio_socket:sock_file write;

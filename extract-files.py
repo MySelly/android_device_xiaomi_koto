@@ -30,6 +30,8 @@ lib_fixups: lib_fixups_user_type = {
         'android.hardware.soundtrigger3-impl',
         'libOpenCL',
         'libbt-vendor',
+        'libformatter',
+        'libion_mtk',
         'sound_trigger.primary.default',
     ): lib_fixup_vendor_suffix,
 }
@@ -51,12 +53,18 @@ def aidl_fixup(*bumps: tuple[str, str, str]) -> blob_fixup:
     return fixup
 
 
+# hardware/mediatek builds these interface libraries itself, under the same file
+# names. The stock copies are installed as <name>-mt6789.so for the blobs.
+def private_fixup(fixup: blob_fixup, *names: str) -> blob_fixup:
+    for name in names:
+        fixup = fixup.replace_needed(f'{name}.so', f'{name}-mt6789.so')
+    return fixup
+
+
 # The blobs keep tinyxml2::XMLDocument on the stack or inside their own objects,
 # and the class has grown since they were built (0x308 -> 0x370 bytes), so the
 # source libtinyxml2 writes past its end. libtinyxml2-v36 has the old layout.
 blob_fixups: blob_fixups_user_type = {
-    'vendor/lib64/android.hardware.audio.core-impl-mediatek.so': blob_fixup()
-        .add_needed('libaudioutils_shim.so'),
     # hardware/mediatek builds services with the stock file names
     'vendor/etc/init/memtrack-taiko.rc': blob_fixup()
         .regex_replace('memtrack-service.mediatek', 'memtrack-service.taiko'),
@@ -99,16 +107,58 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so')
         .binary_regex_replace(b'libperfctl_vendor\\.so', b'libperfctl_mt6789.so'),
     (
-        'vendor/lib64/hw/android.hardware.audio.effect.aidl-impl-mediatek.so',
+        'vendor/bin/hw/android.hardware.audio.service-aidl.mediatek',
+        'vendor/lib64/hw/android.hardware.soundtrigger3-impl.so',
+        'vendor/lib64/soundfx/libaecsw_mtk.so',
+        'vendor/lib64/soundfx/libagc1sw_mtk.so',
+        'vendor/lib64/soundfx/libagc2sw_mtk.so',
+        'vendor/lib64/soundfx/libbassboostsw.so',
+        'vendor/lib64/soundfx/libbundleaidl.so',
+        'vendor/lib64/soundfx/libdlbvolaidl.so',
+        'vendor/lib64/soundfx/libdownmixaidl.so',
+        'vendor/lib64/soundfx/libdynamicsprocessingaidl.so',
+        'vendor/lib64/soundfx/libenvreverbsw.so',
+        'vendor/lib64/soundfx/libequalizersw.so',
+        'vendor/lib64/soundfx/libextensioneffect.so',
+        'vendor/lib64/soundfx/libhapticgeneratoraidl.so',
+        'vendor/lib64/soundfx/libloudnessenhanceraidl.so',
+        'vendor/lib64/soundfx/libmisoundfx_aidl.so',
+        'vendor/lib64/soundfx/libnssw_mtk.so',
+        'vendor/lib64/soundfx/libpreprocessingaidl_mtk.so',
+        'vendor/lib64/soundfx/libpresetreverbsw.so',
+        'vendor/lib64/soundfx/libreverbaidl.so',
+        'vendor/lib64/soundfx/libspatializeraidl.so',
+        'vendor/lib64/soundfx/libswdapaidl.so',
+        'vendor/lib64/soundfx/libswgamedapaidl.so',
+        'vendor/lib64/soundfx/libswspatializeraidl.so',
+        'vendor/lib64/soundfx/libvirtualizersw.so',
+        'vendor/lib64/soundfx/libvisualizeraidl.so',
+        'vendor/lib64/soundfx/libvolumesw.so',
+    ): private_fixup(blob_fixup(), 'libaudio_aidl_conversion_common_ndk'),
+    'vendor/lib64/android.hardware.audio.core-impl-mediatek.so': private_fixup(blob_fixup(), 'libaudio_aidl_conversion_common_ndk')
+        .add_needed('libaudioutils_shim.so'),
+    'vendor/lib64/libbluetooth_audio_session_aidl_mtk.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.bluetooth.audio-V1-ndk'),
+    'vendor/lib64/hw/vendor.mediatek.hardware.bluetooth.audio@2.1-impl.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.bluetooth.audio-V1-ndk', 'vendor.mediatek.hardware.bluetooth.audio@2.1'),
+    (
+        'vendor/lib64/android.hardware.bluetooth.audio-impl-mediatek.so',
+        'vendor/lib64/hw/vendor.mediatek.hardware.bluetooth.audio@2.2-impl.so',
+    ): private_fixup(blob_fixup(), 'vendor.mediatek.hardware.bluetooth.audio-V1-ndk', 'vendor.mediatek.hardware.bluetooth.audio@2.1', 'vendor.mediatek.hardware.bluetooth.audio@2.2'),
+    'vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.2.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.bluetooth.audio@2.1'),
+    'vendor/lib64/libbluetooth_audio_session_mediatek.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.bluetooth.audio@2.1', 'vendor.mediatek.hardware.bluetooth.audio@2.2'),
+    'vendor/lib64/mt6789/libcam.hal3a.v3.platform.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.mtkpower-V1-ndk'),
+    'vendor/lib64/android.hardware.power-service-mediatek.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.mtkpower-V2-ndk'),
+    (
         'vendor/lib64/libpqxmlflagparser.so',
         'vendor/lib64/libpqxmlparser.so',
         'vendor/lib64/libsilkybrightnesscore.so',
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
-    'vendor/lib64/hw/audio.primary.mediatek.so': aidl_fixup(('audio.effect', '2', '3'), ('bluetooth.audio', '4', '5'))
-        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
-    'vendor/lib64/libpowerhal.so': aidl_fixup(('bluetooth.audio', '4', '5'))
-        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
+    'vendor/lib64/hw/android.hardware.audio.effect.aidl-impl-mediatek.so': private_fixup(blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'), 'libaudio_aidl_conversion_common_ndk'),
+    'vendor/lib64/hw/audio.primary.mediatek.so': private_fixup(aidl_fixup(('audio.effect', '2', '3'), ('bluetooth.audio', '4', '5'))
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'), 'vendor.mediatek.hardware.bluetooth.audio-V1-ndk'),
+    'vendor/lib64/libpowerhal.so': private_fixup(aidl_fixup(('bluetooth.audio', '4', '5'))
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'), 'vendor.mediatek.hardware.bluetooth.audio@2.1', 'vendor.mediatek.hardware.bluetooth.audio@2.2', 'vendor.mediatek.hardware.netdagent@1.0'),
     'vendor/lib64/mt6789/libmtkcam_hal_aidl_common.so': aidl_fixup(('camera.common', '2', '1')),
     'vendor/lib64/mt6789/libmtkcam_grallocutils.so': aidl_fixup(('graphics.common', '5', '7')),
     (

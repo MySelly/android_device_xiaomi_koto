@@ -3,13 +3,9 @@ persist.vendor.camera                         u:object_r:vendor_mtk_camera_prop:
 vendor.camera.                                u:object_r:vendor_mtk_camera_prop:s0
 
 # Graphics
-persist.vendor.debug.gpu.                     u:object_r:vendor_mtk_gpu_prop:s0
 persist.vendor.debug.hwc.                     u:object_r:vendor_mtk_hwc_debug_log_prop:s0
 persist.vendor.hwcomposer.                    u:object_r:vendor_mtk_hwc_debug_log_prop:s0
 vendor.mtk.hwc.                               u:object_r:vendor_mtk_hwc_debug_log_prop:s0
-
-# NVRAM
-vendor.service.nvram_first_restore            u:object_r:vendor_mtk_service_nvram_first_restore_prop:s0
 
 # Performance
 vendor.boostfwk.frame.decision                u:object_r:vendor_mtk_boostfwk_frame_decision_prop:s0
