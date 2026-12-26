@@ -1,6 +1,11 @@
 # FUSE
 persist.sys.fuse.passthrough.enable=true
 
+# Log tags that fill the log
+persist.log.tag.BLASTBufferQueue=S
+persist.log.tag.SurfaceControl=S
+persist.log.tag.statsd=S
+
 # Media
 media.stagefright.thumbnail.prefer_hw_codecs=true
 
