@@ -95,10 +95,17 @@ image and is untested.
 The bootloader reports the SKU in `ro.boot.product.hardware.sku`;
 `configs/props/odm.prop` loads the matching file of `configs/props/sku`.
 
+## Extras
+
+- Dolby Atmos: the stock engine with the app of `hardware/dolby`, which other
+  devices share
+- GameBar (`packages/apps/GameBar`), reads the GPU load and clock from the GED driver
+- `ro.frp.pst` is not set, so factory reset protection is off
+
 ## Known gaps
 
 - Widevine and the vendor CAS APEX are not included
-- Xiaomi extras (stylus/keyboard features, Dolby UI, MIUI camera) are not included
+- Xiaomi extras (stylus/keyboard features, MIUI camera) are not included
 - `libaudioutils_shim` (from `hardware/lineage/compat`) replaces a function that
   Android 16 QPR2 removed from libaudioutils
 - there is no light sensor chip: `sensors.camera.light.so` emulates one with the

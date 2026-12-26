@@ -151,8 +151,10 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_PACKAGES += \
     DolbyResOverlayTaiko \
     FrameworksResOverlayTaiko \
+    Launcher3ResOverlayTaiko \
     PowerOffAlarmOverlayTaiko \
     SettingsResOverlayTaiko \
+    SystemUIResOverlayTaiko \
     TetheringResOverlayTaiko \
     WifiResOverlayTaiko
 

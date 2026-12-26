@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- CPU info: the thermal zones report millidegrees, zone 0 is soc_max -->
+    <integer name="config_cpuTempDivider">1000</integer>
+
+    <!-- CPU info: one core of each cluster -->
+    <string name="config_displayCpus" translatable="false">0,6</string>
+
+    <!-- No modem -->
+    <bool name="config_supportsVONR">false</bool>
+</resources>
