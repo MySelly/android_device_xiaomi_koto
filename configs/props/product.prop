@@ -29,6 +29,9 @@ bluetooth.profile.hap.client.enabled=false
 bluetooth.profile.mcp.server.enabled=false
 bluetooth.profile.vcp.controller.enabled=false
 
+# Camera
+ro.com.google.lens.oem_camera_package=com.android.camera
+
 # Dalvik (background compilation stays on four of the six A55 cores)
 dalvik.vm.background-dex2oat-cpu-set=0,1,2,3
 dalvik.vm.image-dex2oat-cpu-set=0,1,2,3

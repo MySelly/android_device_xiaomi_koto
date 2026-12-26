@@ -4,6 +4,9 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <!-- Camera shortcuts open the stock camera app -->
+    <string name="config_cameraGesturePackage" translatable="false">com.android.camera</string>
+
     <!-- CPU info: the thermal zones report millidegrees, zone 0 is soc_max -->
     <integer name="config_cpuTempDivider">1000</integer>
 

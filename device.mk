@@ -75,6 +75,9 @@ PRODUCT_PACKAGES += \
     create_pl_dev \
     create_pl_dev.recovery
 
+# Camera (the stock app)
+$(call inherit-product, vendor/xiaomi/camera/camera.mk)
+
 # Characteristics
 PRODUCT_CHARACTERISTICS := tablet
 
