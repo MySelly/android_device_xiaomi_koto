@@ -148,6 +148,7 @@ VENDOR_SECURITY_PATCH := 2026-06-05
 # SELinux
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+include $(DEVICE_PATH)/packages/apps/GameBar/sepolicy/SEPolicy.mk
 
 # API level the board first shipped with, as on the stock firmware
 BOARD_SHIPPING_API_LEVEL := 31

@@ -1,0 +1,4 @@
+on boot
+    # GPU load and clock, 0440 root by default
+    chmod 0444 /sys/kernel/ged/hal/gpu_utilization
+    chmod 0444 /sys/kernel/ged/hal/current_freqency

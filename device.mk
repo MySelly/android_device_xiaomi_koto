@@ -92,6 +92,9 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_PACKAGES += \
     fastbootd
 
+# GameBar
+$(call inherit-product, $(LOCAL_PATH)/packages/apps/GameBar/gamebar.mk)
+
 # Health
 PRODUCT_PACKAGES += \
     android.hardware.health-service.mediatek \
