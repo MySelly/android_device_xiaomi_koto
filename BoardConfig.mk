@@ -186,6 +186,9 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml \
     hardware/mediatek/vintf/mediatek_framework_compatibility_matrix_aidl.xml
 
+# Dolby (matrix and SELinux policy)
+include hardware/dolby/aidl/BoardConfigDolby.mk
+
 # Wi-Fi
 BOARD_WLAN_DEVICE := MediaTek
 WPA_SUPPLICANT_VERSION := VER_0_8_X

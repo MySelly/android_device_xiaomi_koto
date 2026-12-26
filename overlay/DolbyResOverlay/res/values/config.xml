@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Profile 3 of the stock tuning is Voice, there is no Game profile -->
+    <bool name="dolby_profile_3_is_voice">true</bool>
+
+    <!-- Media rules: Dynamic for games, Voice for speech -->
+    <integer name="dolby_media_profile_game">0</integer>
+    <integer name="dolby_media_profile_speech">3</integer>
+</resources>

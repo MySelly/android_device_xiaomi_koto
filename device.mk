@@ -81,6 +81,9 @@ PRODUCT_CHARACTERISTICS := tablet
 # Dalvik
 PRODUCT_ENABLE_UFFD_GC := true
 
+# Dolby (the app, the engine is the stock one)
+$(call inherit-product, hardware/dolby/dolby.mk)
+
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
@@ -146,6 +149,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 PRODUCT_PACKAGES += \
+    DolbyResOverlayTaiko \
     FrameworksResOverlayTaiko \
     PowerOffAlarmOverlayTaiko \
     SettingsResOverlayTaiko \
