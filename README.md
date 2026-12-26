@@ -1,10 +1,9 @@
 # crDroid 17.0 (Android 17) for the Xiaomi Redmi Pad 2 (taiko)
 
-**Status (2026-12-26): boots Android 17 on the tablet.** SELinux is enforcing and
-Bluetooth sound works with SBC and LDAC. The other hardware worked on
-`lineage-23.2` and still has to be tried by hand here: speaker with Dolby,
-cameras and video, automatic brightness, Wi-Fi, hotspot, SD card, 90 Hz,
-charging limit, suspend drain, the pen.
+**Status (2026-12-26): boots Android 17 on the tablet.** SELinux is enforcing.
+Bluetooth sound (SBC and LDAC), speaker, cameras, automatic brightness, Wi-Fi,
+hotspot, SD card and 90 Hz work. Still has to be tried by hand: charging limit,
+suspend drain, the pen.
 
 | | |
 |---|---|
