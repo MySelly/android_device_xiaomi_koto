@@ -123,6 +123,10 @@ PRODUCT_PACKAGES += \
     libkeymint_remote_prov_support.vendor \
     libkeymint_support.vendor
 
+# GPU: report the time of each frame to the driver (/proc/ged), it picks the
+# clock from them like on the stock system
+$(call soong_config_set_bool,libgui,support_mtk_ged_kpi,true)
+
 # Lineage Health
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
