@@ -10,6 +10,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
 # Inherit from the device
 $(call inherit-product, device/xiaomi/taiko/device.mk)
 
+# Face unlock (read by the common config)
+TARGET_FACE_UNLOCK_SUPPORTED := true
+
 # Inherit some common Lineage stuff
 $(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
 
