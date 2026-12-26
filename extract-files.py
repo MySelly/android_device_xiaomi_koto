@@ -65,6 +65,21 @@ def private_fixup(fixup: blob_fixup, *names: str) -> blob_fixup:
 # and the class has grown since they were built (0x308 -> 0x370 bytes), so the
 # source libtinyxml2 writes past its end. libtinyxml2-v36 has the old layout.
 blob_fixups: blob_fixups_user_type = {
+    # The touch boost misses SystemUI, which is in the foreground group and not
+    # in top-app while the shade starts to move. Boost that group too and keep
+    # the GPU off its lowest clocks. The CPU does not need its highest ones.
+    'vendor/etc/powerscntbl.xml': blob_fixup()
+        .regex_replace(
+            r'(<scenario powerhint="MTKPOWER_HINT_APP_TOUCH">\n(?:.*\n){2})'
+            r'.*CLUSTER_0.*\n.*CLUSTER_1.*\n((?:.*\n){2})',
+            r'\1'
+            '        <data cmd="PERF_RES_CPUFREQ_MIN_CLUSTER_0" param1="1800000"></data>\n'
+            '        <data cmd="PERF_RES_CPUFREQ_MIN_CLUSTER_1" param1="2000000"></data>\n'
+            r'\2'
+            '        <data cmd="PERF_RES_GPU_FREQ_MIN" param1="15"></data>\n'
+            '        <data cmd="PERF_RES_PERF_TASK_TURBO" param1="15"></data>\n'
+            '        <data cmd="PERF_RES_SCHED_UCLAMP_MIN_FG" param1="100"></data>\n',
+        ),
     # hardware/mediatek builds services with the stock file names
     'vendor/etc/init/memtrack-taiko.rc': blob_fixup()
         .regex_replace('memtrack-service.mediatek', 'memtrack-service.taiko'),
@@ -146,7 +161,9 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.2-mt6789.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.bluetooth.audio@2.1'),
     'vendor/lib64/libbluetooth_audio_session_mediatek.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.bluetooth.audio@2.1', 'vendor.mediatek.hardware.bluetooth.audio@2.2'),
     'vendor/lib64/mt6789/libcam.hal3a.v3.platform.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.mtkpower-V1-ndk'),
-    'vendor/lib64/android.hardware.power-service-mediatek.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.mtkpower-V2-ndk'),
+    'vendor/lib64/android.hardware.power-service-mediatek.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.mtkpower-V2-ndk')
+        # Hold the touch boost for 700 ms instead of 80 (mov w8, #80)
+        .binary_regex_replace(b'\x08\x0a\x80\x52', b'\x88\x57\x80\x52'),
     (
         'vendor/lib64/libpqxmlflagparser.so',
         'vendor/lib64/libpqxmlparser.so',
