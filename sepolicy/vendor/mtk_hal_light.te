@@ -1,0 +1,6 @@
+# Panel brightness
+allow mtk_hal_light vendor_sysfs_displayfeature:dir search;
+allow mtk_hal_light vendor_sysfs_displayfeature:file rw_file_perms;
+
+# ro.miui.ui.version.code
+dontaudit mtk_hal_light default_prop:file read;

@@ -1,12 +1,33 @@
 # Battery and charger
+genfscon sysfs /devices/platform/hq_chg_manager/power_supply                                      u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc/10026000.pwrap/10026000.pwrap:battery-manager/power_supply   u:object_r:sysfs_batteryinfo:s0
-genfscon sysfs /devices/platform/soc/11017000.i2c/i2c-5/5-006a/power_supply                       u:object_r:sysfs_batteryinfo:s0
+
+# Display
+genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0                                u:object_r:vendor_sysfs_displayfeature:s0
+genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-1                                u:object_r:vendor_sysfs_displayfeature:s0
 
 # Network
 genfscon sysfs /devices/platform/soc/18000000.wifi/net                                            u:object_r:sysfs_net:s0
 genfscon sysfs /devices/platform/18000000.wifi/net                                                u:object_r:sysfs_net:s0
 
 # Wakeup sources
+genfscon sysfs /devices/platform/hq_chg_manager/power_supply/battery/wakeup                       u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/hq_chg_manager/power_supply/charger/wakeup                       u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/hq_chg_manager/power_supply/usb/wakeup                           u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/hq_chg_manager/wakeup                                            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/gpio-keys/wakeup                                                 u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11017000.i2c/i2c-5/5-006a/wakeup                             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/10026000.pwrap/10026000.pwrap:mt6366/mt6358-gauge/power_supply/bms/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/1a000000.camisp_legacy/wakeup                                u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/14013000.dsi/wakeup                                          u:object_r:sysfs_wakeup:s0
+
+# Charger and Type-C chips on i2c-5, one pair per hardware variant:
+# Southchip 61/62, Nuvolta 30/33, Silergy 3d/3e
+genfscon sysfs /devices/platform/soc/11017000.i2c/i2c-5/5-0061/wakeup                             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11017000.i2c/i2c-5/5-0062/tcpc/type_c_port0/wakeup           u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11017000.i2c/i2c-5/5-0062/wakeup                             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11017000.i2c/i2c-5/5-0030/wakeup                             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11017000.i2c/i2c-5/5-0033/tcpc/type_c_port0/wakeup           u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11017000.i2c/i2c-5/5-0033/wakeup                             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11017000.i2c/i2c-5/5-003d/wakeup                             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11017000.i2c/i2c-5/5-003e/tcpc/type_c_port0/wakeup           u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11017000.i2c/i2c-5/5-003e/wakeup                             u:object_r:sysfs_wakeup:s0

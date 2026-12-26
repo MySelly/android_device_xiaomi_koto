@@ -349,6 +349,7 @@ on boot
     chown system system /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
     chmod 0660 /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
 
+    chown system system /sys/class/mi_display/disp-DSI-0/brightness_clone
     chown system system /sys/class/leds/lcd-backlight/trigger
     chown system system /sys/class/leds/red/trigger
     chown system system /sys/class/leds/green/trigger

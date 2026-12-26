@@ -8,6 +8,17 @@ persist.vendor.debug.hwc.                     u:object_r:vendor_mtk_hwc_debug_lo
 persist.vendor.hwcomposer.                    u:object_r:vendor_mtk_hwc_debug_log_prop:s0
 vendor.mtk.hwc.                               u:object_r:vendor_mtk_hwc_debug_log_prop:s0
 
+# NVRAM
+vendor.service.nvram_first_restore            u:object_r:vendor_mtk_service_nvram_first_restore_prop:s0
+
+# Performance
+vendor.boostfwk.frame.decision                u:object_r:vendor_mtk_boostfwk_frame_decision_prop:s0
+vendor.boostfwk.rescue.checkpoint             u:object_r:vendor_mtk_boostfwk_checkpoint_prop:s0
+vendor.boostfwk.sbb.touch.duration            u:object_r:vendor_mtk_boostfwk_sbb_touch_duration_prop:s0
+vendor.boostfwk.scroll.duration.h             u:object_r:vendor_mtk_boostfwk_scroll_duration_h_prop:s0
+vendor.boostfwk.scroll.duration.v             u:object_r:vendor_mtk_boostfwk_scroll_duration_v_prop:s0
+vendor.boostfwk.scroll.floor                  u:object_r:vendor_mtk_boostfwk_scroll_floor_prop:s0
+
 # Sound trigger
 vendor.vow.                                   u:object_r:vendor_mtk_audiohal_prop:s0
 

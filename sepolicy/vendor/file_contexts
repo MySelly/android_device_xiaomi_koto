@@ -1,4 +1,5 @@
 # Audio
+/dev/socket/audio_hw_socket                                                 u:object_r:audio_socket:s0
 /vendor/bin/hw/vendor\.dolby\.dms\.service                                  u:object_r:hal_aidl_dms_default_exec:s0
 
 # Bluetooth
