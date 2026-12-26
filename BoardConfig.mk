@@ -131,6 +131,7 @@ TARGET_BOARD_PLATFORM := mt6789
 TARGET_BOARD_PLATFORM_GPU := mali-g57
 
 # Properties
+TARGET_ODM_PROP += $(DEVICE_PATH)/configs/props/odm.prop
 TARGET_PRODUCT_PROP += $(DEVICE_PATH)/configs/props/product.prop
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/configs/props/system.prop
 TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/configs/props/system_ext.prop

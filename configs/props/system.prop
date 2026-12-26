@@ -4,6 +4,9 @@ persist.sys.fuse.passthrough.enable=true
 # Media
 media.stagefright.thumbnail.prefer_hw_codecs=true
 
+# Model number: the odm one depends on the SKU, see odm.prop
+ro.product.property_source_order=odm,vendor,product,system_ext,system
+
 # USB
 ro.sys.usb.storage.type=mtp
 
