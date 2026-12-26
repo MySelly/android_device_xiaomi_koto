@@ -18,6 +18,7 @@ genfscon sysfs /devices/platform/hq_chg_manager/wakeup                          
 genfscon sysfs /devices/platform/gpio-keys/wakeup                                                 u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/10026000.pwrap/10026000.pwrap:mt6366/mt6358-gauge/power_supply/bms/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/1a000000.camisp_legacy/wakeup                                u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/1100a000.spi0/spi_master/spi0/spi0.0/wakeup                  u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/14013000.dsi/wakeup                                          u:object_r:sysfs_wakeup:s0
 
 # Charger and Type-C chips on i2c-5, one pair per hardware variant:

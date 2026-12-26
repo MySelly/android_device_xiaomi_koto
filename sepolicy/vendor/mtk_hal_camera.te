@@ -1,0 +1,5 @@
+# Sensor service, used for the light and motion data
+allow mtk_hal_camera fwk_sensor_service:service_manager find;
+
+# Thermal zones
+r_dir_file(mtk_hal_camera, sysfs_therm)
