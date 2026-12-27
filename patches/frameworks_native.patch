@@ -1,0 +1,84 @@
+--- a/libs/renderengine/skia/SkiaRenderEngine.cpp
++++ b/libs/renderengine/skia/SkiaRenderEngine.cpp
+@@ -51,6 +51,7 @@
+ #include <SkString.h>
+ #include <SkSurface.h>
+ #include <SkTileMode.h>
++#include <android-base/parseint.h>
+ #include <android-base/properties.h>
+ #include <android-base/stringprintf.h>
+ #include <android/ipcrenderbuffer/RenderBufferHelpers.h>
+@@ -809,8 +810,41 @@
+ }
+ 
+ static constexpr float kReducedBackdropScale = 0.5f;
++static constexpr float kQuarterBackdropScale = 0.25f;
+ // Weaker blurs could let backdrop details shimmer through.
+-static constexpr uint32_t kReducedBackdropMinBlurRadius = 20;
++static constexpr int kReducedBackdropMinBlurRadius = 20;
++
++#if defined(__BIONIC__)
++static int parseRadius(const char* value) {
++    int radius;
++    return base::ParseInt(value, &radius, 0) ? radius : -1;
++}
++#endif
++
++// Weakest blur whose backdrop is drawn at reduced resolution.
++static int reducedBackdropMinRadius() {
++#if defined(__BIONIC__)
++    static base::CachedParsedProperty radius("debug.renderengine.reduced_blur_min_radius",
++                                             parseRadius);
++    if (const int value = radius.Get(); value >= 0) {
++        return value;
++    }
++#endif
++    return kReducedBackdropMinBlurRadius;
++}
++
++// Blurs at least this strong get a quarter resolution backdrop, the resolution of the blur itself.
++// Off unless the device asks for it.
++static float reducedBackdropScale(int blurRadius) {
++#if defined(__BIONIC__)
++    static base::CachedParsedProperty radius("debug.renderengine.quarter_blur_min_radius",
++                                             parseRadius);
++    if (const int value = radius.Get(); value >= 0 && blurRadius >= value) {
++        return kQuarterBackdropScale;
++    }
++#endif
++    return kReducedBackdropScale;
++}
+ 
+ static bool reducedBlurBackdropEnabled() {
+ #if defined(__BIONIC__)
+@@ -829,7 +863,7 @@
+         !mBlurFilter->supportsScaledInput() || !mBlurFilter->drawsPlainBlur()) {
+         return false;
+     }
+-    if (layer.backgroundBlurRadius < kReducedBackdropMinBlurRadius ||
++    if (layer.backgroundBlurRadius < reducedBackdropMinRadius() ||
+         layer.backgroundBlurRadius < mBlurFilter->getMaxCrossFadeRadius() ||
+         !layer.blurRegions.empty() || layer.postProcessEffect) {
+         return false;
+@@ -1042,17 +1076,16 @@
+             // Backdrop fully overwritten by the blur: render it straight to a low-res blur input.
+             if (!hasBlur && canDrawBackdropReduced(layer, display, dstCanvas)) {
+                 const SkImageInfo& dstInfo = dstSurface->imageInfo();
+-                const int width = std::max(1, static_cast<int>(std::ceil(
+-                                                      dstInfo.width() * kReducedBackdropScale)));
+-                const int height = std::max(1, static_cast<int>(std::ceil(
+-                                                       dstInfo.height() * kReducedBackdropScale)));
++                const float scale = reducedBackdropScale(layer.backgroundBlurRadius);
++                const int width = std::max(1, static_cast<int>(std::ceil(dstInfo.width() * scale)));
++                const int height = std::max(1, static_cast<int>(std::ceil(dstInfo.height() * scale)));
+                 sk_sp<SkSurface> backdrop = dstSurface->makeSurface(dstInfo.makeWH(width, height));
+                 if (backdrop) {
+                     SFTRACE_NAME("ReducedBlurBackdrop");
+                     activeSurface = std::move(backdrop);
+                     canvas = activeSurface->getCanvas();
+                     blurCompositionLayer = &layer;
+-                    backdropScale = kReducedBackdropScale;
++                    backdropScale = scale;
+                     hasBlur = true;
+                     break;
+                 }

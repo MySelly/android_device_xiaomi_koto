@@ -136,6 +136,10 @@ debug.hwui.target_cpu_time_percent=30
 debug.mediatek.disp_decompress=0
 # The lightest Kawase blur, it draws what is behind the shade at half resolution
 debug.renderengine.blur_algorithm=kawase_darkmoon
+# Draw it at quarter resolution under strong blurs, and at half resolution already from radius 10
+# (patches/frameworks_native.patch)
+debug.renderengine.quarter_blur_min_radius=20
+debug.renderengine.reduced_blur_min_radius=10
 # Compose with Vulkan like the apps do, OpenGL is still used if that fails
 debug.renderengine.vulkan=true
 ro.hardware.egl=meow
