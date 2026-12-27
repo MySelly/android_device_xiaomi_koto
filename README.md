@@ -26,14 +26,21 @@ Kernel, modules and dtbo come from `device/xiaomi/taiko-kernel`.
 
 ## Building
 
+    git -C frameworks/base apply "$PWD"/device/xiaomi/taiko/patches/frameworks_base.patch
+    git -C frameworks/native apply "$PWD"/device/xiaomi/taiko/patches/frameworks_native.patch
     git -C packages/modules/Bluetooth apply "$PWD"/device/xiaomi/taiko/patches/packages_modules_Bluetooth.patch
     . build/envsetup.sh
     lunch lineage_taiko-cp2a-userdebug
     m vendorbootimage      # quick check of the riskiest part
     m bacon
 
-Without the Bluetooth patch, pausing or switching apps can cut Bluetooth sound.
-Apply it again after every `repo sync` that resets that repository.
+- `frameworks_base`: text and icons keep their size when the screen resolution is
+  changed in Settings > Display.
+- `frameworks_native`: cheaper blur for this GPU.
+- `packages_modules_Bluetooth`: without it, pausing or switching apps can cut
+  Bluetooth sound.
+
+Apply them again after every `repo sync` that resets those repositories.
 
 To regenerate `vendor/xiaomi/taiko`, run `./extract-files.py <unpacked stock dump>`.
 

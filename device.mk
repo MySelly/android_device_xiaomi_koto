@@ -240,6 +240,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/init.recovery.mt6789.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6789.rc \
     $(LOCAL_PATH)/rootdir/etc/ueventd.mt6789.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc
 
+# Screen resolution setting (patches/frameworks_base.patch adapts the density)
+PRODUCT_PACKAGES += \
+    ScreenResolution
+
 # Sensors
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.multihal

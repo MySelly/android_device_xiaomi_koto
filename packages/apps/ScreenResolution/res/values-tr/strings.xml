@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="resolution_title">Ekran çözünürlüğü</string>
+    <string name="resolution_full">Tam çözünürlük, en net görüntü</string>
+    <string name="resolution_high">Biraz daha yumuşak görüntü</string>
+    <string name="resolution_low">Daha yumuşak görüntü, daha akıcı animasyonlar</string>
+    <string name="resolution_footer">Görüntü her zaman ekranın tamamını kaplar, yazı ve simgelerin boyutu değişmez. Çözünürlüğü değiştirdiğinizde bazı uygulamalar yeniden başlayabilir.</string>
+</resources>

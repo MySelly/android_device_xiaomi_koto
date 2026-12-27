@@ -1,0 +1,128 @@
+--- a/services/core/java/com/android/server/wm/DisplayContent.java
++++ b/services/core/java/com/android/server/wm/DisplayContent.java
+@@ -3238,9 +3238,23 @@
+     }
+ 
+     /**
+-     * @return The initial display density. This is constrained by config_maxUIWidth.
++     * @return The initial display density. This is constrained by config_maxUIWidth and follows
++     *         the forced display size.
+      */
+     int getInitialDisplayDensity() {
++        return mIsSizeForced
++                ? getInitialDisplayDensity(mBaseDisplayWidth, mBaseDisplayHeight)
++                : getInitialDisplayDensity(mInitialDisplayWidth, mInitialDisplayHeight);
++    }
++
++    /**
++     * @return The initial display density for the given display size, see
++     *         {@link #getInitialDisplayDensity()}.
++     */
++    int getInitialDisplayDensity(int width, int height) {
++        if (isDensityScaledForSize(width, height)) {
++            return getDensityScaledForSize(width, height);
++        }
+         int density = mInitialDisplayDensity;
+         if (mMaxUiWidth > 0 && mInitialDisplayWidth > mMaxUiWidth) {
+             density = (int) ((density * mMaxUiWidth) / (float) mInitialDisplayWidth);
+@@ -3248,6 +3262,22 @@
+         return density;
+     }
+ 
++    /**
++     * Whether the size is another resolution of the built-in screen, i.e. a different size with
++     * the same aspect ratio. The density then has to follow the size, so that the UI elements keep
++     * their physical size.
++     */
++    private boolean isDensityScaledForSize(int width, int height) {
++        return isDefaultDisplay && width > 0 && width != mInitialDisplayWidth
++                && (long) width * mInitialDisplayHeight == (long) height * mInitialDisplayWidth;
++    }
++
++    private int getDensityScaledForSize(int width, int height) {
++        return isDensityScaledForSize(width, height)
++                ? Math.round(mInitialDisplayDensity * (width / (float) mInitialDisplayWidth))
++                : mInitialDisplayDensity;
++    }
++
+     @Override
+     public void onConfigurationChanged(Configuration newParentConfig) {
+         final int lastOrientation = getConfiguration().orientation;
+@@ -3509,7 +3539,9 @@
+             // If there is an override set for base values - use it, otherwise use new values.
+             updateBaseDisplayMetrics(mIsSizeForced ? mBaseDisplayWidth : newWidth,
+                     mIsSizeForced ? mBaseDisplayHeight : newHeight,
+-                    mIsDensityForced ? mBaseDisplayDensity : newDensity,
++                    mIsDensityForced ? mBaseDisplayDensity : mIsSizeForced
++                            ? getDensityScaledForSize(mBaseDisplayWidth, mBaseDisplayHeight)
++                            : newDensity,
+                     mIsSizeForced ? mBaseDisplayPhysicalXDpi : newXDpi,
+                     mIsSizeForced ? mBaseDisplayPhysicalYDpi : newYDpi);
+ 
+@@ -3596,9 +3628,12 @@
+      * density down to an even number. Returns the initial density if the ratio is 0.
+      */
+     private int getBaseDensityFromRatio() {
+-        return (mForcedDisplayDensityRatio != 0.0f)
+-                ? ((int) (mInitialDisplayDensity * mForcedDisplayDensityRatio)) & ~1
++        final int density = mIsSizeForced
++                ? getDensityScaledForSize(mBaseDisplayWidth, mBaseDisplayHeight)
+                 : mInitialDisplayDensity;
++        return (mForcedDisplayDensityRatio != 0.0f)
++                ? ((int) (density * mForcedDisplayDensityRatio)) & ~1
++                : density;
+     }
+ 
+     /**
+@@ -3665,6 +3700,7 @@
+      * If xPpi or yDpi is equal to {@link #INVALID_DPI}, the values are ignored.
+      */
+     void setForcedSize(int width, int height, float xDPI, float yDPI) {
++        final int oldInitialDensity = getInitialDisplayDensity();
+         mIsSizeForced = mInitialDisplayWidth != width || mInitialDisplayHeight != height;
+         if (mIsSizeForced) {
+             if (mMaxUiWidth > 0 && width > mMaxUiWidth) {
+@@ -3677,9 +3713,20 @@
+             height = size.y;
+         }
+ 
++        final boolean initialDensityChanged =
++                oldInitialDensity != getInitialDisplayDensity(width, height);
++        if (initialDensityChanged && mIsDensityForced && mForcedDisplayDensityRatio == 0.0f
++                && oldInitialDensity > 0) {
++            // Remember the density chosen by the user as a ratio, so that it follows the size.
++            // The half keeps the rounding in getBaseDensityFromRatio() at the same value.
++            mForcedDisplayDensityRatio = (mBaseDisplayDensity + 0.5f) / oldInitialDensity;
++            mWmService.mDisplayWindowSettings.setForcedDensityRatio(getDisplayInfo(),
++                    mForcedDisplayDensityRatio);
++        }
++
+         Slog.i(TAG_WM, "Using new display size: " + width + "x" + height);
+         updateBaseDisplayMetrics(width, height,
+-                mIsDensityForced ? mBaseDisplayDensity : mInitialDisplayDensity,
++                mIsDensityForced ? mBaseDisplayDensity : getDensityScaledForSize(width, height),
+                 xDPI != INVALID_DPI ? xDPI : mBaseDisplayPhysicalXDpi,
+                 yDPI != INVALID_DPI ? yDPI : mBaseDisplayPhysicalYDpi);
+         reconfigureDisplayLocked();
+@@ -3688,6 +3735,10 @@
+             width = height = 0;
+         }
+         mWmService.mDisplayWindowSettings.setForcedSize(this, width, height);
++        if (initialDensityChanged && mIsDensityForced) {
++            // The density was updated from the ratio above, save the new value.
++            setForcedDensity(mBaseDisplayDensity, mWmService.mCurrentUserId);
++        }
+     }
+ 
+     /** Returns a reasonable size for setting forced display size. */
+--- a/services/core/java/com/android/server/wm/DisplayWindowSettings.java
++++ b/services/core/java/com/android/server/wm/DisplayWindowSettings.java
+@@ -430,7 +430,7 @@
+         final int width = hasSizeOverride ? settings.mForcedWidth : dc.mInitialDisplayWidth;
+         final int height = hasSizeOverride ? settings.mForcedHeight : dc.mInitialDisplayHeight;
+         final int density = hasDensityOverride ? settings.mForcedDensity
+-                : dc.getInitialDisplayDensity();
++                : dc.getInitialDisplayDensity(width, height);
+         if (hasDensityOverrideRatio) {
+             dc.mForcedDisplayDensityRatio = settings.mForcedDensityRatio;
+         }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="resolution_title">Screen resolution</string>
+    <string name="resolution_value" translatable="false"><xliff:g id="width" example="2560">%1$d</xliff:g> × <xliff:g id="height" example="1600">%2$d</xliff:g></string>
+    <string name="resolution_full">Full resolution, sharpest picture</string>
+    <string name="resolution_high">Slightly softer picture</string>
+    <string name="resolution_low">Softer picture, smoother animations</string>
+    <string name="resolution_footer">The picture always fills the whole screen, and the size of text and icons stays the same. Some apps may restart when you change the resolution.</string>
+</resources>
