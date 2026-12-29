@@ -1,10 +1,12 @@
 #
-# Platform init for taiko (MT6789).
-# Based on /vendor/etc/init/hw/init.mt6789.rc from OS3.0.305.0.WOVMIXM; modem,
-# factory test and nodes that the 6.12 kernel does not create are left out.
+# Platform init for koto (MT6789).
+# Based on /vendor/etc/init/hw/init.mt6789.rc from OS3.0.305.0; factory test and
+# nodes that the 6.12 kernel does not create are left out, the modem part is in
+# init.modem.rc.
 #
 
 import /vendor/etc/init/hw/init.connectivity.rc
+import /vendor/etc/init/hw/init.modem.rc
 import /vendor/etc/init/hw/init.mt6789.usb.rc
 import /vendor/etc/init/hw/init.project.rc
 import /vendor/etc/init/hw/init.sensor_2_0.rc

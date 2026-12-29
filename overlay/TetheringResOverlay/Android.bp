@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "TetheringResOverlayTaiko",
+    name: "TetheringResOverlayKoto",
     vendor: true,
 }

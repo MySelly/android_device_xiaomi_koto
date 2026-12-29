@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/xiaomi/taiko
+DEVICE_PATH := device/xiaomi/koto
 
 # A/B
 BOARD_USES_RECOVERY_AS_BOOT := false
@@ -62,7 +62,7 @@ BOARD_MOVE_GSI_AVB_KEYS_TO_VENDOR_BOOT := true
 BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
 
 # Bootloader
-TARGET_BOOTLOADER_BOARD_NAME := taiko
+TARGET_BOOTLOADER_BOARD_NAME := koto
 TARGET_NO_BOOTLOADER := true
 
 # Display
@@ -70,10 +70,10 @@ TARGET_SCREEN_DENSITY := 360
 TARGET_USES_VULKAN := true
 
 # Kernel
-include device/xiaomi/taiko-kernel/BoardConfigKernel.mk
+include device/xiaomi/koto-kernel/BoardConfigKernel.mk
 
 # OTA assert
-TARGET_OTA_ASSERT_DEVICE := taiko
+TARGET_OTA_ASSERT_DEVICE := koto
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 262144
@@ -142,7 +142,7 @@ TARGET_RECOVERY_DEFAULT_ROTATION := ROTATION_DOWN
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.mt6789
 TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
 
-# Security patch level (stock OS3.0.305.0.WOVMIXM vendor)
+# Security patch level (stock OS3.0.305.0.WOWMIXM vendor)
 VENDOR_SECURITY_PATCH := 2026-06-05
 
 # SELinux
@@ -179,7 +179,8 @@ BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX_LOCATION := 4
 # VINTF
 DEVICE_MANIFEST_FILE := \
     $(DEVICE_PATH)/configs/vintf/manifest.xml \
-    $(DEVICE_PATH)/configs/vintf/manifest_audio_aidl.xml
+    $(DEVICE_PATH)/configs/vintf/manifest_audio_aidl.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest_telephony.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/configs/vintf/compatibility_matrix.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     $(DEVICE_PATH)/configs/vintf/device_framework_matrix.xml \
@@ -207,4 +208,4 @@ WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 
 # Inherit the proprietary files
-include vendor/xiaomi/taiko/BoardConfigVendor.mk
+include vendor/xiaomi/koto/BoardConfigVendor.mk

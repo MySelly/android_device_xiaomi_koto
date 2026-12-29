@@ -14,25 +14,25 @@
 # In recovery the RECOVERY fragment is unpacked on top and replaces /init with its
 # own symlink.
 #
-# With TAIKO_WITH_KERNELSU, /init is replaced the way "ksud boot-patch" does it:
+# With KOTO_WITH_KERNELSU, /init is replaced the way "ksud boot-patch" does it:
 # ksuinit loads /kernelsu.ko and then hands over to /init.real.
 #
 
-ifeq ($(TARGET_DEVICE),taiko)
+ifeq ($(TARGET_DEVICE),koto)
 
 ifneq ($(BUILDING_RAMDISK_IMAGE),true)
-$(error taiko needs the generic ramdisk, PRODUCT_BUILD_RAMDISK_IMAGE must not be false)
+$(error koto needs the generic ramdisk, PRODUCT_BUILD_RAMDISK_IMAGE must not be false)
 endif
 
-TAIKO_GENERIC_RAMDISK_STAMP := $(call intermediates-dir-for,PACKAGING,taiko_vendor_ramdisk)/generic_ramdisk$(if $(filter true,$(TAIKO_WITH_KERNELSU)),_ksu).stamp
+KOTO_GENERIC_RAMDISK_STAMP := $(call intermediates-dir-for,PACKAGING,koto_vendor_ramdisk)/generic_ramdisk$(if $(filter true,$(KOTO_WITH_KERNELSU)),_ksu).stamp
 
-TAIKO_KERNELSU_FILES :=
-ifeq ($(TAIKO_WITH_KERNELSU),true)
-TAIKO_KERNELSU_FILES := $(addprefix $(KERNEL_PREBUILT_PATH)/kernelsu/,ksuinit kernelsu.ko ksu_config)
+KOTO_KERNELSU_FILES :=
+ifeq ($(KOTO_WITH_KERNELSU),true)
+KOTO_KERNELSU_FILES := $(addprefix $(KERNEL_PREBUILT_PATH)/kernelsu/,ksuinit kernelsu.ko ksu_config)
 endif
 
-$(TAIKO_GENERIC_RAMDISK_STAMP): PRIVATE_KERNELSU_FILES := $(TAIKO_KERNELSU_FILES)
-$(TAIKO_GENERIC_RAMDISK_STAMP): $(INSTALLED_RAMDISK_TARGET) $(INTERNAL_VENDOR_RAMDISK_FILES) $(TAIKO_KERNELSU_FILES)
+$(KOTO_GENERIC_RAMDISK_STAMP): PRIVATE_KERNELSU_FILES := $(KOTO_KERNELSU_FILES)
+$(KOTO_GENERIC_RAMDISK_STAMP): $(INSTALLED_RAMDISK_TARGET) $(INTERNAL_VENDOR_RAMDISK_FILES) $(KOTO_KERNELSU_FILES)
 	@echo "Merge generic ramdisk into vendor ramdisk: $(TARGET_VENDOR_RAMDISK_OUT)"
 	$(hide) test -e $(TARGET_RAMDISK_OUT)/init
 	$(hide) mkdir -p $(TARGET_VENDOR_RAMDISK_OUT)
@@ -45,7 +45,7 @@ $(TAIKO_GENERIC_RAMDISK_STAMP): $(INSTALLED_RAMDISK_TARGET) $(INTERNAL_VENDOR_RA
 	$(hide) rm -f $(dir $@)*.stamp
 	$(hide) mkdir -p $(dir $@) && touch $@
 
-$(INTERNAL_VENDOR_RAMDISK_TARGET): $(TAIKO_GENERIC_RAMDISK_STAMP)
-$(BUILT_TARGET_FILES_DIR): $(TAIKO_GENERIC_RAMDISK_STAMP)
+$(INTERNAL_VENDOR_RAMDISK_TARGET): $(KOTO_GENERIC_RAMDISK_STAMP)
+$(BUILT_TARGET_FILES_DIR): $(KOTO_GENERIC_RAMDISK_STAMP)
 
 endif

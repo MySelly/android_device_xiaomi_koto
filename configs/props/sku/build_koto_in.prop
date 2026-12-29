@@ -1,0 +1,5 @@
+ro.product.odm.model=2505DRP06I
+ro.product.brand_for_attestation=Redmi
+ro.product.device_for_attestation=koto
+ro.product.model_for_attestation=2505DRP06I
+ro.product.name_for_attestation=koto_in

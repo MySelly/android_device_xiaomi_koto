@@ -4,7 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          package="com.android.frameworksres.overlay.taiko">
+          package="com.android.frameworksres.overlay.koto">
     <overlay android:targetPackage="android"
              android:isStatic="true"
              android:priority="200" />

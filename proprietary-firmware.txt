@@ -1,4 +1,4 @@
-# Firmware from OS3.0.305.0.WOVMIXM
+# Firmware from OS3.0.305.0.WOWMIXM
 dpm.img;AB
 gz.img;AB
 lk.img;AB

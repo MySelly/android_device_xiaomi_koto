@@ -1,0 +1,49 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Modem data path and GNSS
+#
+
+on early-init
+    write /sys/class/net/ccmni0/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni1/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni2/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni3/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni4/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni5/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni6/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni7/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni9/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni10/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni11/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni12/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni13/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni14/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni15/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni16/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni17/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni18/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni19/queues/rx-0/rps_cpus "0D"
+    write /sys/class/net/ccmni20/queues/rx-0/rps_cpus "0D"
+    write /proc/sys/net/core/netdev_max_backlog 50000
+    write /proc/sys/net/ipv4/ipfrag_high_thresh 20971520
+
+on init
+    chown root log /proc/ccci_sib
+    chown root system /proc/ccci_dump
+
+on post-fs-data
+    mkdir /data/vendor/gps 0770 gps system
+    mkdir /data/vendor/log 0770 gps system
+    mkdir /data/vendor/log/gps 0770 gps system
+
+on boot
+    chmod 0660 /dev/gps_emi
+
+service mnld /vendor/bin/mnld
+    class main
+    user gps
+    capabilities WAKE_ALARM
+    group gps inet misc sdcard_rw sdcard_r media_rw system radio wakelock
+    socket mnld stream 660 gps system

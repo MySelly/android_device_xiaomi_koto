@@ -1,18 +1,21 @@
-# crDroid 17.0 (Android 17) for the Xiaomi Redmi Pad 2 (taiko)
+# crDroid 17.0 (Android 17) for the Xiaomi Redmi Pad 2 4G (koto)
 
-**Status (2026-12-26): boots Android 17 on the tablet.** SELinux is enforcing.
-Bluetooth sound (SBC and LDAC), speaker, cameras, automatic brightness, Wi-Fi,
-hotspot, SD card and 90 Hz work. Still has to be tried by hand: charging limit,
-suspend drain, the pen.
+**Status (2026-12-29): never built and never booted.** The tree started as a copy
+of the one for the Wi-Fi model (taiko), which boots Android 17 on the tablet. It
+was then adapted from the stock firmware of koto and checked on a PC only.
+
+The two tablets have separate device, kernel and vendor trees. A fix for one has to
+be applied to the other by hand. Never install the package of one on the other: the
+firmware images differ.
 
 | | |
 |---|---|
 | SoC | MediaTek MT6789 (Helio G100 class), 2x A76 + 6x A55, Mali-G57 |
 | Panel | 2560x1600, 90 Hz, 360 dpi, mounted upside down |
-| Modem / GNSS | none, Wi-Fi only |
+| Modem / GNSS | LTE modem, GNSS, compass and gyroscope |
 | Kernel | stock GKI `6.12.30-android16-5`, prebuilt (no public source) |
 | TEE | MiTEE, KeyMint 4 |
-| Blobs | `OS3.0.305.0.WOVMIXM` (Global, Android 16) |
+| Blobs | `OS3.0.305.0.WOWMIXM` (Global, Android 16) |
 | Layout | virtual A/B, dynamic partitions, no init_boot |
 
 ## Boot images
@@ -22,15 +25,15 @@ PLATFORM fragment of `vendor_boot` for a normal boot, so that fragment has to
 contain the generic ramdisk as well; `build/tasks/vendor_boot.mk` merges it in.
 In recovery the RECOVERY fragment is unpacked on top of it.
 
-Kernel, modules and dtbo come from `device/xiaomi/taiko-kernel`.
+Kernel, modules and dtbo come from `device/xiaomi/koto-kernel`.
 
 ## Building
 
-    git -C frameworks/base apply "$PWD"/device/xiaomi/taiko/patches/frameworks_base.patch
-    git -C frameworks/native apply "$PWD"/device/xiaomi/taiko/patches/frameworks_native.patch
-    git -C packages/modules/Bluetooth apply "$PWD"/device/xiaomi/taiko/patches/packages_modules_Bluetooth.patch
+    git -C frameworks/base apply "$PWD"/device/xiaomi/koto/patches/frameworks_base.patch
+    git -C frameworks/native apply "$PWD"/device/xiaomi/koto/patches/frameworks_native.patch
+    git -C packages/modules/Bluetooth apply "$PWD"/device/xiaomi/koto/patches/packages_modules_Bluetooth.patch
     . build/envsetup.sh
-    lunch lineage_taiko-cp2a-userdebug
+    lunch lineage_koto-cp2a-userdebug
     m vendorbootimage      # quick check of the riskiest part
     m bacon
 
@@ -42,22 +45,20 @@ Kernel, modules and dtbo come from `device/xiaomi/taiko-kernel`.
 
 Apply them again after every `repo sync` that resets those repositories.
 
-To regenerate `vendor/xiaomi/taiko`, run `./extract-files.py <unpacked stock dump>`.
+To regenerate `vendor/xiaomi/koto`, run `./extract-files.py <unpacked stock dump>`.
 
 ## First boot, step by step
 
-Requirements: unlocked bootloader. The OTA package contains the OS3.0.305.0
+Not tried on this tablet yet. Requirements: unlocked bootloader. The OTA package contains the OS3.0.305.0
 firmware (preloader, lk, tee...) and writes it to the slot it installs to, as the
 stock OTA does: the other slot can still hold Android 15 firmware. The
-version fields in the lk and tee certificates are the same in OS2.0.206.0,
-OS3.0.304.0 and OS3.0.305.0 (the preloader's was not compared). Compare them again
-before putting this over a newer firmware, and update `proprietary-firmware.txt`
-together with the blobs. Know how to get back to stock before you start.
+anti-rollback fields were not compared with other firmware versions of this tablet.
+Know how to get back to stock before you start.
 
 1. Recovery. Flash `vbmeta`, `vbmeta_system`, `vbmeta_vendor`, `boot`, `dtbo` and
    `vendor_boot` from the build and boot into recovery. Check display, touch, adb.
-2. Our system on the stock vendor. A GSI is known to boot with the stock vendor,
-   so with stock `boot`/`vendor_boot`/`vendor`/`*_dlkm` and verification disabled
+2. Our system on the stock vendor. A GSI is known to boot with the stock vendor of
+   the Wi-Fi model, so with stock `boot`/`vendor_boot`/`vendor`/`*_dlkm` and verification disabled
    in `vbmeta`, flash only `system`, `system_ext` and `product` from fastbootd.
    If this boots, later failures are in our vendor, vendor_boot or modules.
 3. The full package: sideload the zip from our recovery.
@@ -82,23 +83,14 @@ failed boot, and `adb logcat -b all` if adb comes up. Points to look at first:
   of another device (libraries absent from that build could not be compared)
 - vendor sepolicy compiles with checkpolicy, neverallows included
 - the VINTF manifest against the framework matrices (own script, not checkvintf)
-- the overlays with aapt2, XML files with xmllint
+- the XML files are well-formed, and the framework overlay names exist in LineageOS
 
-These checks ran on the sources, not in a build. Hardware functions: see the
-status at the top.
+These checks ran on the sources, not in a build. No hardware function was tested.
 
 ## Hardware and regional variants
 
-One build is meant for all taiko tablets. Only one with the `taiko_gl_nonsar` SKU,
-a BOE panel and the Southchip charger was at hand; the rest follows from the stock
-image and is untested.
-
-| | Variants |
-|---|---|
-| Panel, touch | BOE and TM (Novatek), Huaxing (Focaltech) |
-| Charger, Type-C | Southchip, Nuvolta, Silergy |
-| Speaker amplifier | fs1815, rt5512, sia81xx |
-| Model number | 25040RP0AC (cn), AE (eea), AG (gl_nonsar, gl_kidsar), AL (gl), AI (in) |
+One build is meant for all koto tablets. The stock image has the SKUs `koto_gl`,
+`koto_eea`, `koto_in` and `koto_cn`. None of them was at hand.
 
 The bootloader reports the SKU in `ro.boot.product.hardware.sku`;
 `configs/props/odm.prop` loads the matching file of `configs/props/sku`.
@@ -113,6 +105,7 @@ The bootloader reports the SKU in `ro.boot.product.hardware.sku`;
 
 ## Known gaps
 
+- VoLTE and VoWiFi are not included, they need the ImsService of MediaTek
 - Widevine and the vendor CAS APEX are not included
 - Xiaomi extras (stylus/keyboard features) are not included
 - `libaudioutils_shim` (from `hardware/lineage/compat`) replaces a function that

@@ -357,6 +357,35 @@ vendor.debug.sf.cpupolicy.upbound_uclamp_ret_sys=210
 vendor.debug.sf.cpupolicy.xgf_min=25
 vendor.debug.sf.latch_unsignaled=1
 
+# Telephony and GNSS
+persist.radio.multisim.config=dsds
+persist.sys.vls.support=true
+persist.vendor.log.tel_log_ctrl=1
+persist.vendor.mims_support=2
+persist.vendor.radio.fd.counter=150
+persist.vendor.radio.fd.off.counter=50
+persist.vendor.radio.fd.off.r8.counter=50
+persist.vendor.radio.fd.r8.counter=150
+persist.vendor.radio.msimmode=dsds
+persist.vendor.radio.mtk_dsbp_support=2
+ro.telephony.default_network=9,9,9,9
+ro.vendor.audio.feature.fade=true
+ro.vendor.audio.sos=true
+ro.vendor.md_auto_setup_ims=1
+ro.vendor.md_log_memdump_wait=15
+ro.vendor.mtk_agps_app=1
+ro.vendor.mtk_external_sim_support=1
+ro.vendor.mtk_fd_support=1
+ro.vendor.mtk_gps_support=1
+ro.vendor.mtk_lte_support=1
+ro.vendor.mtk_modem_monitor_support=1
+ro.vendor.mtk_protocol1_rat_config=Lf/Lt/W/G
+ro.vendor.mtk_ps1_rat=Lf/Lt/W/G
+ro.vendor.num_md_protocol=2
+ro.vendor.radio.max.multisim=dsds
+telephony.active_modems.max_count=2
+vendor.agps.submarine.mode=0
+
 # Miscellaneous
 debug.mtk_tflite.target_nnapi=29
 persist.adb.nonblocking_ffs=0
@@ -372,7 +401,6 @@ ro.vendor.mtk_cam_security_support_normal_preview=0
 ro.vendor.mtk_emmc_support=1
 ro.vendor.mtk_f2fs_enable=0
 ro.vendor.mtk_fast_charging_support=1
-ro.vendor.mtk_gps_support=0
 ro.vendor.mtk_nn.option=A,B,C,D,E,F,G,Z
 ro.vendor.mtk_nn_quant_preferred=1
 ro.vendor.mtk_ovl_bringup=0

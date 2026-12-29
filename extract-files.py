@@ -12,7 +12,7 @@ from extract_utils.fixups_lib import (
 from extract_utils.main import ExtractUtils, ExtractUtilsModule
 
 namespace_imports = [
-    'device/xiaomi/taiko',
+    'device/xiaomi/koto',
     'hardware/mediatek',
     'hardware/mediatek/libmtkperf_client',
 ]
@@ -81,10 +81,12 @@ blob_fixups: blob_fixups_user_type = {
             '        <data cmd="PERF_RES_SCHED_UCLAMP_MIN_FG" param1="100"></data>\n',
         ),
     # hardware/mediatek builds services with the stock file names
-    'vendor/etc/init/memtrack-taiko.rc': blob_fixup()
-        .regex_replace('memtrack-service.mediatek', 'memtrack-service.taiko'),
+    'vendor/etc/init/memtrack-koto.rc': blob_fixup()
+        .regex_replace('memtrack-service.mediatek', 'memtrack-service.koto'),
     'vendor/etc/init/thermal-mediatek.rc': blob_fixup()
-        .regex_replace('thermal-service.mediatek', 'thermal-service.taiko'),
+        .regex_replace('thermal-service.mediatek', 'thermal-service.koto'),
+    # libsensorndkbridge brings V3, two versions in one binary are not allowed
+    'vendor/bin/mnld': aidl_fixup(('sensors', '2', '3')),
     # Uses RefBase without linking to it
     'vendor/lib64/libmorpho_video_stabilizer.so': blob_fixup()
         .add_needed('libutils.so'),
@@ -160,6 +162,10 @@ blob_fixups: blob_fixups_user_type = {
     ): private_fixup(blob_fixup(), 'vendor.mediatek.hardware.bluetooth.audio-V1-ndk', 'vendor.mediatek.hardware.bluetooth.audio@2.1', 'vendor.mediatek.hardware.bluetooth.audio@2.2'),
     'vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.2-mt6789.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.bluetooth.audio@2.1'),
     'vendor/lib64/libbluetooth_audio_session_mediatek.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.bluetooth.audio@2.1', 'vendor.mediatek.hardware.bluetooth.audio@2.2'),
+    (
+        'vendor/lib64/libmtk-ril.so',
+        'vendor/lib64/libmtkmipc-ril.so',
+    ): private_fixup(blob_fixup(), 'vendor.mediatek.hardware.netdagent@1.0'),
     'vendor/lib64/mt6789/libcam.hal3a.v3.platform.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.mtkpower-V1-ndk'),
     'vendor/lib64/android.hardware.power-service-mediatek.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.mtkpower-V2-ndk')
         # Hold the touch boost for 700 ms instead of 80 (mov w8, #80)
@@ -200,7 +206,7 @@ blob_fixups: blob_fixups_user_type = {
 }  # fmt: skip
 
 module = ExtractUtilsModule(
-    'taiko',
+    'koto',
     'xiaomi',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,

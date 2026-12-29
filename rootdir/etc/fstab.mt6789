@@ -1,4 +1,4 @@
-# Android fstab for taiko (eMMC).
+# Android fstab for koto (eMMC).
 # <src>  <mnt_point>  <type>  <mnt_flags and options>  <fs_mgr_flags>
 
 # Logical partitions

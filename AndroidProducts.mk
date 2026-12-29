@@ -4,9 +4,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_taiko.mk
+    $(LOCAL_DIR)/lineage_koto.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_taiko-cp2a-user \
-    lineage_taiko-cp2a-userdebug \
-    lineage_taiko-cp2a-eng
+    lineage_koto-cp2a-user \
+    lineage_koto-cp2a-userdebug \
+    lineage_koto-cp2a-eng

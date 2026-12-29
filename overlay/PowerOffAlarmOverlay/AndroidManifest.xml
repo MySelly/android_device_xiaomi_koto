@@ -4,7 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          package="com.qualcomm.qti.poweroffalarm.overlay.taiko">
+          package="com.qualcomm.qti.poweroffalarm.overlay.koto">
     <overlay android:targetPackage="com.qualcomm.qti.poweroffalarm"
              android:isStatic="true"
              android:priority="200" />
