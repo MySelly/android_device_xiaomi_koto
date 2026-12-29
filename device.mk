@@ -102,8 +102,9 @@ PRODUCT_PACKAGES += \
 $(call inherit-product, $(LOCAL_PATH)/packages/apps/GameBar/gamebar.mk)
 
 # Health
+# Our own service corrects the unit of the charge counter, see health/Health.cpp
 PRODUCT_PACKAGES += \
-    android.hardware.health-service.mediatek \
+    android.hardware.health-service.koto \
     android.hardware.health-service.mediatek-recovery
 
 # KeyMint and Gatekeeper
