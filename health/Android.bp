@@ -3,23 +3,38 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
-cc_binary {
-    name: "android.hardware.health-service.koto",
+cc_defaults {
+    name: "android.hardware.health-service.koto-defaults",
     defaults: [
         "libhealth_aidl_impl_user",
         "libhealth_aidl_charger_defaults",
     ],
     relative_install_path: "hw",
-    vendor: true,
-    init_rc: ["android.hardware.health-service.koto.rc"],
-    vintf_fragment_modules: ["android.hardware.health-service.koto.vintf"],
     srcs: [
         "Health.cpp",
     ],
     static_libs: [
         "libhealth_aidl_impl",
     ],
+}
+
+cc_binary {
+    name: "android.hardware.health-service.koto",
+    defaults: ["android.hardware.health-service.koto-defaults"],
+    vendor: true,
+    init_rc: ["android.hardware.health-service.koto.rc"],
+    vintf_fragment_modules: ["android.hardware.health-service.koto.vintf"],
     overrides: ["charger"],
+}
+
+// The recovery build of hardware/mediatek cannot be used: it installs its VINTF
+// fragment to the vendor partition, where it conflicts with the one above.
+cc_binary {
+    name: "android.hardware.health-service.koto-recovery",
+    defaults: ["android.hardware.health-service.koto-defaults"],
+    recovery: true,
+    init_rc: ["android.hardware.health-service.koto-recovery.rc"],
+    overrides: ["charger.recovery"],
 }
 
 vintf_fragment {

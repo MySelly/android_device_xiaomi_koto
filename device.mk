@@ -105,7 +105,7 @@ $(call inherit-product, $(LOCAL_PATH)/packages/apps/GameBar/gamebar.mk)
 # Our own service corrects the unit of the charge counter, see health/Health.cpp
 PRODUCT_PACKAGES += \
     android.hardware.health-service.koto \
-    android.hardware.health-service.mediatek-recovery
+    android.hardware.health-service.koto-recovery
 
 # KeyMint and Gatekeeper
 # AOSP libraries the MiTEE services link against. init waits for keystore2 in

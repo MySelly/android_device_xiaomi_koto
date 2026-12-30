@@ -10,18 +10,26 @@
 
 #include <android-base/logging.h>
 #include <android/binder_interface_utils.h>
-#include <health-impl/ChargerUtils.h>
 #include <health-impl/Health.h>
 #include <health/utils.h>
+
+// Recovery has no charger mode
+#ifndef __ANDROID_RECOVERY__
+#include <health-impl/ChargerUtils.h>
+#endif
 
 using aidl::android::hardware::health::HalHealthLoop;
 using aidl::android::hardware::health::Health;
 using aidl::android::hardware::health::HealthInfo;
+#ifndef __ANDROID_RECOVERY__
 using aidl::android::hardware::health::charger::ChargerCallback;
 using aidl::android::hardware::health::charger::ChargerModeMain;
+#endif
 
 static constexpr const char* gInstanceName = "default";
+#ifndef __ANDROID_RECOVERY__
 static constexpr std::string_view gChargerArg{"--charger"};
+#endif
 
 namespace {
 
@@ -53,22 +61,30 @@ class HealthImpl : public Health {
     }
 };
 
+#ifndef __ANDROID_RECOVERY__
 class ChargerCallbackImpl : public ChargerCallback {
   public:
     using ChargerCallback::ChargerCallback;
     bool ChargerEnableSuspend() override { return true; }
 };
+#endif
 
 }  // namespace
 
-int main(int argc, char** argv) {
+int main([[maybe_unused]] int argc, char** argv) {
+#ifdef __ANDROID_RECOVERY__
+    android::base::InitLogging(argv, android::base::KernelLogger);
+#endif
+
     auto config = std::make_unique<healthd_config>();
     ::android::hardware::health::InitHealthdConfig(config.get());
     auto binder = ndk::SharedRefBase::make<HealthImpl>(gInstanceName, std::move(config));
 
+#ifndef __ANDROID_RECOVERY__
     if (argc >= 2 && argv[1] == gChargerArg) {
         return ChargerModeMain(binder, std::make_shared<ChargerCallbackImpl>(binder));
     }
+#endif
 
     LOG(INFO) << "Starting health HAL.";
     auto hal_health_loop = std::make_shared<HalHealthLoop>(binder, binder);
