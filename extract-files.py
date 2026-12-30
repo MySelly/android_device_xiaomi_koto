@@ -85,8 +85,12 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('memtrack-service.mediatek', 'memtrack-service.koto'),
     'vendor/etc/init/thermal-mediatek.rc': blob_fixup()
         .regex_replace('thermal-service.mediatek', 'thermal-service.koto'),
+    # external/libmnl is an unrelated netlink library with the same name
+    'vendor/lib64/libmnl-mt6789.so': blob_fixup()
+        .fix_soname(),
     # libsensorndkbridge brings V3, two versions in one binary are not allowed
-    'vendor/bin/mnld': aidl_fixup(('sensors', '2', '3')),
+    'vendor/bin/mnld': aidl_fixup(('sensors', '2', '3'))
+        .replace_needed('libmnl.so', 'libmnl-mt6789.so'),
     # Uses RefBase without linking to it
     'vendor/lib64/libmorpho_video_stabilizer.so': blob_fixup()
         .add_needed('libutils.so'),
