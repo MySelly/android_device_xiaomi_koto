@@ -32,6 +32,7 @@ Kernel, modules and dtbo come from `device/xiaomi/koto-kernel`.
     git -C frameworks/base apply "$PWD"/device/xiaomi/koto/patches/frameworks_base.patch
     git -C frameworks/native apply "$PWD"/device/xiaomi/koto/patches/frameworks_native.patch
     git -C packages/modules/Bluetooth apply "$PWD"/device/xiaomi/koto/patches/packages_modules_Bluetooth.patch
+    git -C frameworks/av apply "$PWD"/hardware/dolby/patches/frameworks_av.patch
     . build/envsetup.sh
     lunch lineage_koto-cp2a-userdebug
     m vendorbootimage      # quick check of the riskiest part
@@ -40,6 +41,7 @@ Kernel, modules and dtbo come from `device/xiaomi/koto-kernel`.
 - `frameworks_base`: text and icons keep their size when the screen resolution is
   changed in Settings > Display.
 - `frameworks_native`: cheaper blur for this GPU.
+- `frameworks_av`: Dolby keeps working when the sound moves to another output.
 - `packages_modules_Bluetooth`: without it, pausing or switching apps can cut
   Bluetooth sound.
 
