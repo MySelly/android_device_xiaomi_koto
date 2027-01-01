@@ -39,7 +39,8 @@ Kernel, modules and dtbo come from `device/xiaomi/koto-kernel`.
     m bacon
 
 - `frameworks_base`: text and icons keep their size when the screen resolution is
-  changed in Settings > Display.
+  changed in Settings > Display, and the screen recorder picks a size that the video
+  encoder takes (it failed with 1600x2560).
 - `frameworks_native`: cheaper blur for this GPU.
 - `frameworks_av`: Dolby keeps working when the sound moves to another output.
 - `packages_modules_Bluetooth`: without it, pausing or switching apps can cut
