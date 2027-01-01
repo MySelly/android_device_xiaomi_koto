@@ -1,0 +1,22 @@
+Subject: [PATCH] MtkTelephonyAssist: Use the new name of
+ PackageTagsList.includes()
+
+Android 17 has it as containsPackage(). Without this the location check for WiFi
+calling ends in a NoSuchMethodError.
+---
+ smali/com/mediatek/telephony/LocationController.smali | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/smali/com/mediatek/telephony/LocationController.smali b/smali/com/mediatek/telephony/LocationController.smali
+index 2eed41e..e2f0fcd 100644
+--- a/smali/com/mediatek/telephony/LocationController.smali
++++ b/smali/com/mediatek/telephony/LocationController.smali
+@@ -448,7 +448,7 @@
+     move-result-object p0
+ 
+     .line 220
+-    invoke-virtual {p0, v0}, Landroid/os/PackageTagsList;->includes(Ljava/lang/String;)Z
++    invoke-virtual {p0, v0}, Landroid/os/PackageTagsList;->containsPackage(Ljava/lang/String;)Z
+ 
+     move-result v0
+ 

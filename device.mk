@@ -111,6 +111,19 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.koto \
     android.hardware.health-service.koto-recovery
 
+# IMS (the stock ImsService, VoLTE and VoWiFi)
+$(call inherit-product, hardware/lineage/compat/frameworks/compat.mk)
+$(call inherit-product, hardware/mediatek/frameworks/mediatek-frameworks.mk)
+
+PRODUCT_PACKAGES += \
+    MtkIwlan \
+    libaudioclient_shim \
+    libui_shim
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.ims.xml \
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.telephony.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.telephony.xml
+
 # KeyMint and Gatekeeper
 # AOSP libraries the MiTEE services link against. init waits for keystore2 in
 # post-fs-data, so the boot stops there silently if one of them is missing.
@@ -161,6 +174,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 PRODUCT_PACKAGES += \
+    CarrierConfigResOverlayKoto \
     DolbyResOverlayKoto \
     FrameworksResOverlayKoto \
     Launcher3ResOverlayKoto \
@@ -171,6 +185,8 @@ PRODUCT_PACKAGES += \
     TetheringResOverlayKoto \
     WifiResOverlayKoto
 
+# The telephony overlays of mssi.mk are only for devices with a vendor RIL
+ENABLE_VENDOR_RIL_SERVICE := true
 $(call inherit-product, hardware/mediatek/overlay/mssi.mk)
 
 # Display configuration (brightness to nits mapping)
@@ -197,6 +213,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.stepcounter.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.stepcounter.xml \
     frameworks/native/data/etc/android.hardware.sensor.stepdetector.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.stepdetector.xml \
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml \
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
     frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \

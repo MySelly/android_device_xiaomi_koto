@@ -1,0 +1,2 @@
+# The video call libraries read persist.vendor.vt.*
+get_prop(vtservice, vendor_mtk_vendor_vt_prop)

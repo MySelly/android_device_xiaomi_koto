@@ -1,0 +1,30 @@
+Subject: [PATCH] MtkTelephonyAssist: Do not ask whether this is MIUI
+
+TelephonyBaseUtilsStub exists only in Xiaomi's framework.
+
+diff --git a/smali/com/mediatek/telephony/DataStateController.smali b/smali/com/mediatek/telephony/DataStateController.smali
+index 6432751..e292ab8 100644
+--- a/smali/com/mediatek/telephony/DataStateController.smali
++++ b/smali/com/mediatek/telephony/DataStateController.smali
+@@ -283,9 +283,7 @@
+     if-le v1, v2, :cond_2
+ 
+     .line 243
+-    invoke-static {}, Landroid/telephony/TelephonyBaseUtilsStub;->isMiuiRom()Z
+-
+-    move-result v1
++    const/4 v1, 0x0
+ 
+     if-eqz v1, :cond_1
+ 
+@@ -479,9 +477,7 @@
+     if-eqz v1, :cond_1
+ 
+     .line 281
+-    invoke-static {}, Landroid/telephony/TelephonyBaseUtilsStub;->isMiuiRom()Z
+-
+-    move-result v1
++    const/4 v1, 0x0
+ 
+     const/4 v2, 0x0
+ 

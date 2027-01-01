@@ -33,6 +33,7 @@ lib_fixups: lib_fixups_user_type = {
         'libformatter',
         'libion_mtk',
         'sound_trigger.primary.default',
+        'vendor.mediatek.hardware.videotelephony-V1-ndk',
     ): lib_fixup_vendor_suffix,
 }
 
@@ -65,6 +66,16 @@ def private_fixup(fixup: blob_fixup, *names: str) -> blob_fixup:
 # and the class has grown since they were built (0x308 -> 0x370 bytes), so the
 # source libtinyxml2 writes past its end. libtinyxml2-v36 has the old layout.
 blob_fixups: blob_fixups_user_type = {
+    # Its name is too common for a module
+    'system_ext/lib64/libimsma.so': blob_fixup()
+        .replace_needed('libsink.so', 'libsink-mtk.so'),
+    'system_ext/lib64/libsink-mtk.so': blob_fixup()
+        .fix_soname()
+        .add_needed('libaudioclient_shim.so'),
+    'system_ext/priv-app/ImsService/ImsService.apk': blob_fixup()
+        .apktool_patch('blob-patches/ImsService'),
+    'system_ext/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk': blob_fixup()
+        .apktool_patch('blob-patches/MtkTelephonyAssist'),
     # The touch boost misses SystemUI, which is in the foreground group and not
     # in top-app while the shade starts to move. Boost that group too and keep
     # the GPU off its lowest clocks. The CPU does not need its highest ones.

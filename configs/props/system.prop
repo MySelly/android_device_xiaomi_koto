@@ -28,6 +28,12 @@ ro.fm.short_ana_sup=1
 # FUSE
 persist.sys.fuse.passthrough.enable=true
 
+# IMS: offer VoLTE and VoWiFi with every SIM card, also of operators that AOSP has
+# no settings for. It still depends on the operator whether they connect.
+persist.dbg.volte_avail_ovr=1
+persist.dbg.wfc_avail_ovr=1
+persist.vendor.wfc.sys_wfc_support=1
+
 # Log tags that fill the log
 persist.log.tag.AudioPolicyConfig=E
 persist.log.tag.AudioPolicyService=E

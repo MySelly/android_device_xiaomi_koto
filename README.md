@@ -104,13 +104,17 @@ The bootloader reports the SKU in `ro.boot.product.hardware.sku`;
 - Dolby Atmos: the stock engine with the app of `hardware/dolby`, which other
   devices share
 - Xiaomi camera app of the stock firmware (`vendor/xiaomi/taiko-miuicamera`) in place of Aperture
+- VoLTE and VoWiFi with the ImsService of the stock firmware. `blob-patches` holds
+  the changes that Android 17 needs in it, `extract-files.py` applies them.
+  `packages/apps/MtkIwlan` carries the data over Wi-Fi, on stock that is part of
+  the phone app of MediaTek. `overlay/CarrierConfigResOverlay` holds the operators
+  for which the stock firmware offers both
 - FM radio, with a wired headset as the antenna
 - GameBar (`packages/apps/GameBar`), reads the GPU load and clock from the GED driver
 - `ro.frp.pst` is not set, so factory reset protection is off
 
 ## Known gaps
 
-- VoLTE and VoWiFi are not included, they need the ImsService of MediaTek
 - Widevine and the vendor CAS APEX are not included
 - `libaudioutils_shim` (from `hardware/lineage/compat`) replaces a function that
   Android 16 QPR2 removed from libaudioutils
