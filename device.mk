@@ -124,6 +124,11 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.ims.xml \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.telephony.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.telephony.xml
 
+# Input
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/idc,$(TARGET_COPY_OUT_VENDOR)/usr/idc) \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/keylayout,$(TARGET_COPY_OUT_VENDOR)/usr/keylayout)
+
 # KeyMint and Gatekeeper
 # AOSP libraries the MiTEE services link against. init waits for keystore2 in
 # post-fs-data, so the boot stops there silently if one of them is missing.

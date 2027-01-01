@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The buttons of the pen are already reported by the touch panel. Its Bluetooth
+# keys 104 (PAGE_UP) and 109 (PAGE_DOWN) are left out on purpose.
