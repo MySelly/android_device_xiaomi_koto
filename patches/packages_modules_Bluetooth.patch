@@ -24,3 +24,123 @@
            (get_btm_client_interface().sco.BTM_GetNumScoLinks() == 0)) {
          /* The only packet type defined - 0 - Automatically-Flushable Only */
          l2c_acl_flush(p_lcb->Handle());
+diff --git a/system/btif/co/bta_hh_co.cc b/system/btif/co/bta_hh_co.cc
+index e0063ff..3fc25ed 100644
+--- a/system/btif/co/bta_hh_co.cc
++++ b/system/btif/co/bta_hh_co.cc
+@@ -33,6 +33,7 @@
+ #include <sys/types.h>
+ #include <unistd.h>
+ 
++#include <algorithm>
+ #include <array>
+ #include <cerrno>
+ #include <cstdint>
+@@ -72,6 +73,15 @@ static constexpr char kPropertyWaitMsAfterUhidOpen[] = "bluetooth.hid.wait_ms_af
+ static constexpr bthh_report_type_t map_rtype_uhid_hh[] = {BTHH_FEATURE_REPORT, BTHH_OUTPUT_REPORT,
+                                                            BTHH_INPUT_REPORT};
+ 
++/* Xiaomi pens measure the pressure themselves and send it in a vendor report. The touch driver joins
++ * it with the position from the panel, so that report has to go to the driver. As normal HID input it
++ * turns into a flood of key presses. */
++static constexpr char kMippPenPath[] = "/dev/mipp_pen0";
++static constexpr uint8_t kMippPenReportId = 0x05;
++static constexpr uint16_t kMippPenVendorId = 0x0022;
++static constexpr uint16_t kMippPenProductIds[] = {0x3183, 0x3280, 0x3283, 0x4d80, 0x4e83,
++                                                  0x4f84, 0x5081, 0x5183, 0x5184, 0x5185};
++
+ static void* btif_hh_poll_event_thread(void* arg);
+ static bool to_uhid_thread(int fd, const tBTA_HH_TO_UHID_EVT* ev, size_t data_len);
+ 
+@@ -650,6 +660,42 @@ static bool to_uhid_thread(int fd, const tBTA_HH_TO_UHID_EVT* ev, size_t data_le
+   return true;
+ }
+ 
++static void mipp_pen_open(btif_hh_device_t* p_dev, uint16_t vendor_id, uint16_t product_id) {
++  if (p_dev->mipp_pen_fd >= 0 || vendor_id != kMippPenVendorId ||
++      std::find(std::begin(kMippPenProductIds), std::end(kMippPenProductIds), product_id) ==
++              std::end(kMippPenProductIds)) {
++    return;
++  }
++
++  p_dev->mipp_pen_fd = open(kMippPenPath, O_WRONLY | O_CLOEXEC);
++  if (p_dev->mipp_pen_fd < 0) {
++    log::warn("Cannot open {}: {}", kMippPenPath, strerror(errno));
++  } else {
++    log::info("Pen pressure of {} goes to the touch driver", p_dev->link_spec);
++  }
++}
++
++static void mipp_pen_close(btif_hh_device_t* p_dev) {
++  if (p_dev->mipp_pen_fd >= 0) {
++    close(p_dev->mipp_pen_fd);
++    p_dev->mipp_pen_fd = -1;
++  }
++}
++
++/* Returns true if the report was a pen pressure report, which must not reach UHID. */
++static bool mipp_pen_write(btif_hh_device_t* p_dev, const uint8_t* p_rpt, uint16_t len) {
++  if (p_dev->mipp_pen_fd < 0 || p_rpt == nullptr || len == 0 || p_rpt[0] != kMippPenReportId) {
++    return false;
++  }
++
++  ssize_t ret;
++  OSI_NO_INTR(ret = write(p_dev->mipp_pen_fd, p_rpt, len));
++  if (ret < 0) {
++    log::error("Cannot write pen pressure: {}", strerror(errno));
++  }
++  return true;
++}
++
+ int bta_hh_co_write(int fd, uint8_t* rpt, uint16_t len) {
+   log::verbose("UHID write {}", len);
+ 
+@@ -706,6 +752,7 @@ bool bta_hh_co_open(uint8_t dev_handle, uint8_t sub_class, tBTA_HH_ATTR_MASK att
+     log::verbose("New HID device added for handle {}", dev_handle);
+ 
+     p_dev->internal_send_fd = -1;
++    p_dev->mipp_pen_fd = -1;
+     p_dev->attr_mask = attr_mask;
+     p_dev->sub_class = sub_class;
+     p_dev->app_id = app_id;
+@@ -743,6 +790,8 @@ void bta_hh_co_close(btif_hh_device_t* p_dev) {
+   log::info("Closing device handle={}, status={}, address={}", p_dev->dev_handle, p_dev->state,
+             p_dev->link_spec);
+ 
++  mipp_pen_close(p_dev);
++
+   if (p_dev->internal_send_fd >= 0) {
+     tBTA_HH_TO_UHID_EVT to_uhid = {};
+     to_uhid.type = BTA_HH_UHID_INBOUND_CLOSE_EVT;
+@@ -779,6 +828,10 @@ void bta_hh_co_data(uint8_t dev_handle, uint8_t* p_rpt, uint16_t len) {
+     return;
+   }
+ 
++  if (mipp_pen_write(p_dev, p_rpt, len)) {
++    return;
++  }
++
+   bta_hh_co_write(p_dev->internal_send_fd, p_rpt, len);
+ }
+ 
+@@ -811,6 +864,8 @@ void bta_hh_co_send_hid_info(btif_hh_device_t* p_dev, const char* dev_name, uint
+           "0x{:04x},ctry_code=0x{:02x}",
+           vendor_id, product_id, version, ctry_code);
+ 
++  mipp_pen_open(p_dev, vendor_id, product_id);
++
+   // Create and send hid descriptor to kernel
+   ev.type = UHID_CREATE2;
+   osi_strlcpy((char*)ev.u.create2.name, dev_name, sizeof(ev.u.create2.name));
+diff --git a/system/btif/include/btif_hh.h b/system/btif/include/btif_hh.h
+index 96177db..75d0483 100644
+--- a/system/btif/include/btif_hh.h
++++ b/system/btif/include/btif_hh.h
+@@ -109,6 +109,7 @@ typedef struct {
+   pthread_t hh_poll_thread_id;
+   alarm_t* vup_timer;
+   bool local_vup;  // Indicated locally initiated VUP
++  int mipp_pen_fd;  // pen pressure input of the touch driver, -1 if unused
+ } btif_hh_device_t;
+ 
+ /* Control block to maintain properties of devices */

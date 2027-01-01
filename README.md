@@ -44,7 +44,8 @@ Kernel, modules and dtbo come from `device/xiaomi/koto-kernel`.
 - `frameworks_native`: cheaper blur for this GPU.
 - `frameworks_av`: Dolby keeps working when the sound moves to another output.
 - `packages_modules_Bluetooth`: without it, pausing or switching apps can cut
-  Bluetooth sound.
+  Bluetooth sound. It also hands the pressure reports of the Xiaomi pens to the touch driver
+  (`/dev/mipp_pen0`); as normal HID input they become a flood of `+` key presses.
 
 Apply them again after every `repo sync` that resets those repositories.
 

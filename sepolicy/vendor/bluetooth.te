@@ -1,0 +1,2 @@
+# Pressure of the Xiaomi pens, joined with the panel position by the touch driver
+allow bluetooth vendor_mipp_device:chr_file w_file_perms;

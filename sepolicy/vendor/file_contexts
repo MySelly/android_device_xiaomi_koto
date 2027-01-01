@@ -42,3 +42,6 @@
 # Stock services, renamed because hardware/mediatek builds the original names
 /(vendor|system/vendor)/bin/hw/android\.hardware\.memtrack-service\.koto    u:object_r:mtk_hal_memtrack_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.thermal-service\.koto     u:object_r:hal_thermal_default_exec:s0
+
+# Touch
+/dev/mipp_pen0                                                              u:object_r:vendor_mipp_device:s0
