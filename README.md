@@ -101,7 +101,7 @@ The bootloader reports the SKU in `ro.boot.product.hardware.sku`;
 
 - Dolby Atmos: the stock engine with the app of `hardware/dolby`, which other
   devices share
-- Xiaomi camera app of the stock firmware (`vendor/xiaomi/camera`) in place of Aperture
+- Xiaomi camera app of the stock firmware (`vendor/xiaomi/taiko-miuicamera`) in place of Aperture
 - GameBar (`packages/apps/GameBar`), reads the GPU load and clock from the GED driver
 - `ro.frp.pst` is not set, so factory reset protection is off
 
