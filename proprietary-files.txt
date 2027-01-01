@@ -914,6 +914,13 @@ vendor/lib64/libdmshal.so
 vendor/lib64/vendor.dolby.dms-V1-ndk.so
 vendor/lib64/vendor.dolby.hardware.dms@2.0.so
 
+# FM radio
+vendor/firmware/fm_cust.cfg
+vendor/firmware/mt6631_fm_v1_coeff.bin
+vendor/firmware/mt6631_fm_v1_patch.bin
+vendor/firmware/mt6635_fm_v1_coeff.bin
+vendor/firmware/mt6635_fm_v1_patch.bin
+
 # Fuel gauge and charger
 vendor/bin/fuelgauged
 vendor/bin/fuelgauged_nvram

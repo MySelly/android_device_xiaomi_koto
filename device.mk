@@ -98,6 +98,10 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_PACKAGES += \
     fastbootd
 
+# FM radio (the settings of the tuner are in system.prop)
+PRODUCT_PACKAGES += \
+    FMRadio
+
 # GameBar
 $(call inherit-product, $(LOCAL_PATH)/packages/apps/GameBar/gamebar.mk)
 
