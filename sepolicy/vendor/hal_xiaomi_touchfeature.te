@@ -1,0 +1,14 @@
+type hal_xiaomi_touchfeature, domain;
+type hal_xiaomi_touchfeature_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_xiaomi_touchfeature)
+
+binder_use(hal_xiaomi_touchfeature)
+add_service(hal_xiaomi_touchfeature, hal_xiaomi_touchfeature_service)
+
+# Touch modes
+allow hal_xiaomi_touchfeature xiaomi_touch_device:chr_file rw_file_perms;
+
+# Panel lookup and the switch of the wake gesture
+allow hal_xiaomi_touchfeature input_device:dir r_dir_perms;
+allow hal_xiaomi_touchfeature input_device:chr_file rw_file_perms;

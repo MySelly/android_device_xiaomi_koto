@@ -169,6 +169,7 @@
 
 #touch
 /dev/touch                0660   root       system
+/dev/xiaomi-touch         0660   system     system
 
 #hang_detect
 /dev/RT_Monitor           0660   system     system

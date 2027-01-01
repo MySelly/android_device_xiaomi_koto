@@ -45,3 +45,5 @@
 
 # Touch
 /dev/mipp_pen0                                                              u:object_r:vendor_mipp_device:s0
+/dev/xiaomi-touch                                                           u:object_r:xiaomi_touch_device:s0
+/(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hw\.touchfeature-service\.koto  u:object_r:hal_xiaomi_touchfeature_exec:s0

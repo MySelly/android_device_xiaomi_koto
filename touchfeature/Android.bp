@@ -1,0 +1,27 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "vendor.xiaomi.hw.touchfeature-service.koto",
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["vendor.xiaomi.hw.touchfeature-service.koto.rc"],
+    vintf_fragment_modules: ["vendor.xiaomi.hw.touchfeature-service.koto.vintf"],
+    srcs: [
+        "TouchFeature.cpp",
+        "main.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "vendor.xiaomi.hw.touchfeature.xiaomiparts-V1-ndk",
+    ],
+}
+
+vintf_fragment {
+    name: "vendor.xiaomi.hw.touchfeature-service.koto.vintf",
+    src: "vendor.xiaomi.hw.touchfeature-service.koto.xml",
+    vendor: true,
+}

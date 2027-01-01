@@ -265,6 +265,10 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/mediatek/libmtkperf_client \
     hardware/mediatek/wlan/wifi_hal
 
+# Touch features (game touch and tap to wake)
+PRODUCT_PACKAGES += \
+    vendor.xiaomi.hw.touchfeature-service.koto
+
 # USB (init.mt6789.usb.rc is ours)
 $(call soong_config_set_bool,mediatek_gadget,use_custom_usb_gadget_rc,true)
 

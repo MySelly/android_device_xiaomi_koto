@@ -1,0 +1,4 @@
+service vendor.touchfeature-xiaomi /vendor/bin/hw/vendor.xiaomi.hw.touchfeature-service.koto
+    class hal
+    user system
+    group system input

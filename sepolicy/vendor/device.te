@@ -1,1 +1,2 @@
 type vendor_mipp_device, dev_type;
+type xiaomi_touch_device, dev_type;

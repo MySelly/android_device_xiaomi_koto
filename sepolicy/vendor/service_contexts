@@ -3,3 +3,6 @@ vendor.mediatek.hardware.gnss.batching.IMtkGnssBatching/default                 
 
 # MediaTek
 vendor.mediatek.hardware.nwk_opt_new.INwkOptNew/default                          u:object_r:mtk_hal_nwk_opt_service:s0
+
+# Xiaomi
+vendor.xiaomi.hw.touchfeature.ITouchFeature/default                             u:object_r:hal_xiaomi_touchfeature_service:s0
