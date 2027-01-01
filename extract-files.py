@@ -76,20 +76,26 @@ blob_fixups: blob_fixups_user_type = {
         .apktool_patch('blob-patches/ImsService'),
     'system_ext/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk': blob_fixup()
         .apktool_patch('blob-patches/MtkTelephonyAssist'),
-    # The touch boost misses SystemUI, which is in the foreground group and not
-    # in top-app while the shade starts to move. Boost that group too and keep
-    # the GPU off its lowest clocks. The CPU does not need its highest ones.
+    # Android sends its touch and blur hints as INTERACTION and
+    # EXPENSIVE_RENDERING, and the stock table has neither. Raise the clocks on a
+    # touch, also for SystemUI, which is in the foreground group and not in
+    # top-app while the shade starts to move. Keep the GPU up while there is blur.
     'vendor/etc/powerscntbl.xml': blob_fixup()
         .regex_replace(
-            r'(<scenario powerhint="MTKPOWER_HINT_APP_TOUCH">\n(?:.*\n){2})'
-            r'.*CLUSTER_0.*\n.*CLUSTER_1.*\n((?:.*\n){2})',
-            r'\1'
+            r'(    <scenario powerhint="MTKPOWER_HINT_APP_TOUCH">\n)',
+            '    <scenario powerhint="INTERACTION">\n'
             '        <data cmd="PERF_RES_CPUFREQ_MIN_CLUSTER_0" param1="1800000"></data>\n'
             '        <data cmd="PERF_RES_CPUFREQ_MIN_CLUSTER_1" param1="2000000"></data>\n'
-            r'\2'
-            '        <data cmd="PERF_RES_GPU_FREQ_MIN" param1="15"></data>\n'
-            '        <data cmd="PERF_RES_PERF_TASK_TURBO" param1="15"></data>\n'
-            '        <data cmd="PERF_RES_SCHED_UCLAMP_MIN_FG" param1="100"></data>\n',
+            '        <data cmd="PERF_RES_CPUFREQ_CCI_FREQ" param1="1"></data>\n'
+            '        <data cmd="PERF_RES_DRAM_OPP_MIN" param1="0"></data>\n'
+            '        <data cmd="PERF_RES_GPU_FREQ_MIN" param1="0"></data>\n'
+            '        <data cmd="PERF_RES_SCHED_UCLAMP_MIN_FG" param1="100"></data>\n'
+            '        <data cmd="PERF_RES_SCHED_UCLAMP_MIN_TA" param1="100"></data>\n'
+            '    </scenario>\n'
+            '    <scenario powerhint="EXPENSIVE_RENDERING">\n'
+            '        <data cmd="PERF_RES_GPU_FREQ_MIN" param1="0"></data>\n'
+            '    </scenario>\n'
+            r'\1',
         ),
     # hardware/mediatek builds services with the stock file names
     'vendor/etc/init/memtrack-koto.rc': blob_fixup()
@@ -184,7 +190,13 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/mt6789/libcam.hal3a.v3.platform.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.mtkpower-V1-ndk'),
     'vendor/lib64/android.hardware.power-service-mediatek.so': private_fixup(blob_fixup(), 'vendor.mediatek.hardware.mtkpower-V2-ndk')
         # Hold the touch boost for 700 ms instead of 80 (mov w8, #80)
-        .binary_regex_replace(b'\x08\x0a\x80\x52', b'\x88\x57\x80\x52'),
+        .binary_regex_replace(b'\x08\x0a\x80\x52', b'\x88\x57\x80\x52')
+        # setMode() knows LAUNCH (5), but not EXPENSIVE_RENDERING (6), whose hint
+        # is the next one (b.ne, mov w21, #913 -> b.lt, add w21, w21, #908)
+        .binary_regex_replace(
+            b'\xbf\x16\x00\x71\x41\x0a\x00\x54\x35\x72\x80\x52',
+            b'\xbf\x16\x00\x71\x4b\x0a\x00\x54\xb5\x32\x0e\x11',
+        ),
     (
         'vendor/lib64/libpqxmlflagparser.so',
         'vendor/lib64/libpqxmlparser.so',
