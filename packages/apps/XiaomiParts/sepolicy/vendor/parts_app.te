@@ -1,0 +1,7 @@
+# Per-app thermal profiles
+r_dir_file(parts_app, sysfs_therm)
+allow parts_app sysfs_therm:file rw_file_perms;
+
+# Touch tuning and tap to wake
+allow parts_app hal_xiaomi_touchfeature_service:service_manager find;
+binder_call(parts_app, hal_xiaomi_touchfeature)

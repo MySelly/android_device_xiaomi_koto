@@ -204,6 +204,8 @@
     <bool name="config_lidControlsSleep">true</bool>
     <bool name="config_useDevInputEventForAudioJack">true</bool>
     <bool name="config_supportsMicToggle">true</bool>
+    <!-- Switched by packages/apps/XiaomiParts, the power HAL does not know this panel -->
+    <bool name="config_supportDoubleTapWake">true</bool>
 
     <!-- Connectivity -->
     <bool name="config_mobile_data_capable">true</bool>

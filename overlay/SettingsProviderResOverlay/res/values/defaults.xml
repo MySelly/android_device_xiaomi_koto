@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Tap to wake keeps the touch panel powered while the tablet sleeps -->
+    <bool name="def_double_tap_to_wake">false</bool>
+</resources>

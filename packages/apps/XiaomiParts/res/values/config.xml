@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Halcyon Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <bool name="config_clear_speaker_supported">true</bool>
+    <bool name="config_saturation_supported">true</bool>
+    <bool name="config_game_touch_supported">true</bool>
+    <string name="config_game_touch_backend" translatable="false">hal</string>
+
+    <!-- Optional sysfs touch sampling rate node (either standalone or fallback when game touch uses sysfs) -->
+    <bool name="config_touch_sampling_supported">false</bool>
+    <string name="config_touch_sampling_node" translatable="false"></string>
+    <string name="config_touch_sampling_enable_value" translatable="false">1</string>
+    <string name="config_touch_sampling_disable_value" translatable="false">0</string>
+
+    <bool name="config_hbm_supported">false</bool>
+    <string name="config_hbm_node" translatable="false"></string>
+    <string name="config_hbm_enable_value" translatable="false">1</string>
+    <string name="config_hbm_disable_value" translatable="false">0</string>
+    <bool name="config_hbm_disable_on_screen_off">true</bool>
+
+    <bool name="config_auto_hbm_supported">false</bool>
+    <integer name="config_auto_hbm_threshold_lux">20000</integer>
+    <integer name="config_auto_hbm_disable_lux">10000</integer>
+    <integer name="config_auto_hbm_debounce_ms">700</integer>
+
+    <!-- Tap to wake: the framework setting is passed to the touch feature HAL -->
+    <bool name="config_double_tap_to_wake_supported">true</bool>
+    <!-- Pen: connected pens are reported to the touch feature HAL -->
+    <bool name="config_stylus_supported">true</bool>
+    <!-- Rate offered while a pen is in use, 0 to not offer it -->
+    <integer name="config_stylus_refresh_rate">60</integer>
+    <!-- Switch for the lid sensor, shown on the pen page -->
+    <bool name="config_smart_cover_supported">true</bool>
+    <bool name="config_per_app_refresh_rate_supported">true</bool>
+
+    <bool name="config_dc_dimming_supported">false</bool>
+    <string name="config_dc_dimming_node" translatable="false"></string>
+    <string name="config_dc_dimming_enable_value" translatable="false">1</string>
+    <string name="config_dc_dimming_disable_value" translatable="false">0</string>
+    <bool name="config_dc_dimming_restore_on_boot">true</bool>
+
+    <bool name="config_thermal_supported">true</bool>
+    <string name="config_thermal_sconfig_node" translatable="false">/sys/class/thermal/thermal_message/sconfig</string>
+    <!-- Entries formatted as "token:sconfig", e.g. "default:0", "gaming_heavy:20" -->
+    <string-array name="config_thermal_profiles" translatable="false">
+        <item>default:0</item>
+        <item>gaming_balanced:19</item>
+        <item>camera:15</item>
+        <item>streaming:11</item>
+        <item>video_chat:14</item>
+        <item>benchmark:6</item>
+        <item>navigation:10</item>
+        <item>phone:5</item>
+    </string-array>
+
+    <bool name="config_charging_limiter_supported">false</bool>
+    <string name="config_charging_limiter_node" translatable="false"></string>
+    <string name="config_charging_limiter_pause_value" translatable="false">1</string>
+    <string name="config_charging_limiter_resume_value" translatable="false">0</string>
+
+    <!-- Certificates of apps allowed to use activity embedding with Settings -->
+    <string-array name="config_known_host_certs" translatable="false">
+        <item></item>
+    </string-array>
+</resources>

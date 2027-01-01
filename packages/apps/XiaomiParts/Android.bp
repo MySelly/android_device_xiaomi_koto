@@ -1,0 +1,40 @@
+//
+// Copyright (C) 2026 Halcyon Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "HalcyonXiaomiParts",
+
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+    privileged: true,
+
+    required: [
+        "privapp_whitelist_org.hlcyn.xiaomiparts.xml",
+    ],
+
+    static_libs: [
+        "SettingsLib",
+        "SpaLib",
+        "androidx.activity_activity-compose",
+        "androidx.compose.animation_animation",
+        "androidx.compose.material3_material3",
+        "androidx.compose.runtime_runtime",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.preference_preference",
+        "org.lineageos.settings.resources",
+        "vendor.xiaomi.hw.touchfeature.xiaomiparts-V1-java",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp_whitelist_org.hlcyn.xiaomiparts.xml",
+    src: "permissions/privapp_whitelist_org.hlcyn.xiaomiparts.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}

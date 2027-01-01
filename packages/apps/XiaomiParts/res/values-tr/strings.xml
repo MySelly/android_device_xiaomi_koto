@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Xiaomi Özellikleri</string>
+    <string name="enabled">Açık</string>
+    <string name="disabled">Kapalı</string>
+    <string name="reset">Sıfırla</string>
+    <string name="cancel">İptal</string>
+    <string name="add">Ekle</string>
+    <string name="remove">Kaldır</string>
+    <string name="search_apps">Uygulama ara</string>
+    <string name="all_apps">Tümü</string>
+    <string name="no_matching_apps">Eşleşen uygulama yok</string>
+    <string name="qs_add_tile">Hızlı Ayarlar kutucuğu ekle</string>
+    <string name="qs_add_tile_summary">Anahtarı Hızlı Ayarlar paneline yerleştir</string>
+    <string name="qs_tile_added">Hızlı Ayarlar kutucuğu zaten ekli</string>
+    <string name="applist_show_system">Sistem uygulamalarını göster</string>
+    <string name="applist_select_multiple">Birden çok seç</string>
+    <string name="applist_exit_multiselect">Çoklu seçimden çık</string>
+    <string name="applist_more_options">Diğer seçenekler</string>
+    <string name="applist_section_configured">Ayarlananlar</string>
+    <string name="applist_section_not_installed">Yüklü olmayanlar</string>
+    <string name="applist_section_other">Diğer uygulamalar</string>
+    <string name="applist_not_installed">Yüklü değil</string>
+    <string name="applist_selected_count">%1$d seçildi</string>
+    <string name="applist_select_all">Tümünü seç</string>
+    <string name="applist_clear_selection">Temizle</string>
+    <string name="applist_apply">Uygula</string>
+    <string name="applist_bulk_dialog_title">%1$d uygulamaya uygula</string>
+    <string name="applist_clear_search">Aramayı temizle</string>
+    <string name="applist_navigate_up">Yukarı git</string>
+    <string name="clear_speaker_title">Hoparlör temizleme</string>
+    <string name="clear_speaker_summary_active">Temizleme sesi çalıyor (%1$d sn)</string>
+    <string name="clear_speaker_summary_idle">Hoparlördeki tozu atmak için 30 saniyelik ses çal</string>
+    <string name="clear_speaker_enable">Hoparlörü temizle</string>
+    <string name="clear_speaker_description">Hoparlörlerdeki tozu ve nemi atmak için en yüksek medya sesinde 30 saniyelik bir ses çalar.</string>
+    <string name="clear_speaker_progress">Çalıyor… %1$d saniye kaldı</string>
+    <string name="clear_speaker_footer">Tableti ekranı aşağı bakacak şekilde koyun ve sesi açın. Ses hâlâ boğuk geliyorsa bir iki kez daha çalıştırın.</string>
+    <string name="saturation_title">Ekran doygunluğu</string>
+    <string name="saturation_summary_percent">%%%1$d doygunluk</string>
+    <string name="saturation_summary_per_app">%%%1$d (%2$d uygulama hariç)</string>
+    <string name="saturation_slider_title">Doygunluk düzeyi</string>
+    <string name="saturation_reset_default" formatted="false">Varsayılana dön (%100)</string>
+    <string name="saturation_per_app_category">Uygulama bazında</string>
+    <string name="saturation_per_app_title">Seçili uygulamalarda doğal doygunluk</string>
+    <string name="saturation_per_app_summary" formatted="false">Seçili uygulamalarda %100 doğal doygunluğa döner</string>
+    <string name="saturation_per_app_manage">Hariç tutulan uygulamalar</string>
+    <string name="saturation_per_app_manage_summary">%1$d uygulama doğal doygunlukta</string>
+    <string name="saturation_pill_neutral">Doğal</string>
+    <string name="saturation_tile_title">Doygunluk</string>
+    <string name="saturation_gpu_note" formatted="false">%100 dışındaki her değerde ekranı sürekli GPU çizer. Bu daha çok pil harcar ve akıcılığı azaltabilir.</string>
+    <string name="saturation_preview_cd">Doygunluk örnek resmi</string>
+    <string name="refresh_rate_title">Uygulama bazında yenileme hızı</string>
+    <string name="refresh_rate_summary_custom">%1$d uygulama için özel ayar</string>
+    <string name="refresh_rate_summary_default">Sistem varsayılanı</string>
+    <string name="refresh_rate_tile_title">Yenileme Hızı</string>
+    <string name="refresh_rate_default">Varsayılan</string>
+    <string name="refresh_rate_hz">%1$d Hz</string>
+    <string name="refresh_rate_reset_all">Tüm özel ayarları sıfırla</string>
+    <string name="thermal_title">Isı profilleri</string>
+    <string name="thermal_summary_custom">%1$d uygulama için özel ayar</string>
+    <string name="thermal_summary_auto">Uygulamaya göre otomatik</string>
+    <string name="thermal_auto_detected">Otomatik</string>
+    <string name="thermal_reset_all">Tüm özel ayarları sıfırla</string>
+    <string name="thermal_profile_default">Varsayılan</string>
+    <string name="thermal_profile_gaming_heavy">Oyun (Performans)</string>
+    <string name="thermal_profile_gaming_balanced">Oyun (Dengeli)</string>
+    <string name="thermal_profile_gaming_light">Oyun (Hafif)</string>
+    <string name="thermal_profile_camera">Kamera</string>
+    <string name="thermal_profile_streaming">Video izleme</string>
+    <string name="thermal_profile_video_chat">Görüntülü görüşme</string>
+    <string name="thermal_profile_benchmark">Performans testi</string>
+    <string name="thermal_profile_navigation">Navigasyon</string>
+    <string name="thermal_profile_phone">Sesli arama</string>
+    <string name="game_touch_title">Oyun dokunmatiği</string>
+    <string name="game_touch_summary_count">%1$d oyun ayarlandı</string>
+    <string name="game_touch_summary_none">Dokunmatik ayarı etkin değil</string>
+    <string name="game_touch_tile_title">Oyun Dokunmatiği</string>
+    <string name="game_touch_games_category">Bulunan oyunlar</string>
+    <string name="game_touch_custom_category">Eklenen uygulamalar</string>
+    <string name="game_touch_no_games">Otomatik bulunan oyun yok</string>
+    <string name="game_touch_add_app">Uygulama ekle</string>
+    <string name="game_touch_add_app_summary">Dokunmatiği ayarlamak için yüklü bir uygulama seçin</string>
+    <string name="game_touch_remove_app_title">Eklenen uygulamayı kaldır</string>
+    <string name="game_touch_remove_app_msg">%1$s için dokunmatik ayarı kapatılsın mı?</string>
+    <string name="game_touch_tools_category">Araçlar</string>
+    <string name="game_touch_test_title">Dokunma örnekleme hızı testi</string>
+    <string name="game_touch_test_summary">Anlık, en yüksek ve 1 saniyelik ortalama hızı ölç</string>
+    <string name="game_touch_test_hint_idle">Ölçmek için parmağınızı sürekli gezdirin</string>
+    <string name="game_touch_test_hint_active">Ölçüm için gezdirmeye devam edin…</string>
+    <string name="game_touch_test_stats">En yüksek: %1$d Hz   Ort. (1 sn): %2$d Hz</string>
+    <string name="game_touch_app_enable">Oyun dokunmatik ayarını kullan</string>
+    <string name="game_touch_super_report">Yüksek dokunma raporlama</string>
+    <string name="game_touch_super_report_summary">Oyun modu çalışırken otomatik açılır</string>
+    <string name="game_touch_tuning_category">Dokunma tepkisi</string>
+    <string name="game_touch_expert_mode">Uzman ön ayarı</string>
+    <string name="game_touch_expert_mode_summary">Tek tek kaydırıcılar yerine sürücünün ön ayarlarını kullan</string>
+    <string name="game_touch_expert_preset">Uzman ön ayar düzeyi</string>
+    <string name="game_touch_up_threshold">Bırakma hassasiyeti</string>
+    <string name="game_touch_tolerance">Sürükleme yumuşatması</string>
+    <string name="game_touch_aim_sensitivity">Nişan takip hassasiyeti</string>
+    <string name="game_touch_tap_stability">Dokunma kararlılığı</string>
+    <string name="game_touch_edge_filter">Kenarda yanlış dokunma önleme</string>
+    <string name="game_touch_reset_title">Varsayılanlara dön</string>
+    <string name="game_touch_reset_msg">%1$s için varsayılan dokunmatik ayarı geri yüklensin mi?</string>
+
+    <string name="stylus_title">Kalem ve kapak</string>
+    <string name="stylus_tile_title">Kalem modu</string>
+    <string name="stylus_summary_connected">Kalem bağlı</string>
+    <string name="stylus_summary_forced">Kalem modu hep açık</string>
+    <string name="stylus_summary_passive">Basit kalem modu</string>
+    <string name="stylus_summary_none">Bağlı kalem yok</string>
+    <string name="stylus_category">Kalem</string>
+    <string name="stylus_force_title">Kalem modunu açık tut</string>
+    <string name="stylus_force_summary">Kendiliğinden tanınmayan kalemler için</string>
+    <string name="stylus_passive_title">Basit kalem modu</string>
+    <string name="stylus_passive_summary">Pilsiz kalemler için, ekranın ince uçları algılamasını sağlar</string>
+    <string name="stylus_refresh_rate_title">Kalem kullanılırken %1$d Hz</string>
+    <string name="stylus_refresh_rate_summary">Kalem çizgilerini daha düzgün yapabilir</string>
+    <string name="stylus_footer">Xiaomi ve Redmi kalemler Bluetooth ile bağlandığında kalem modu kendiliğinden açılır. Kalem modu biraz daha fazla güç harcar, yalnızca kaleminiz onsuz çalışmıyorsa açık tutun.</string>
+    <string name="smart_cover_category">Kapak</string>
+    <string name="smart_cover_title">Akıllı kapak</string>
+    <string name="smart_cover_summary">Kapak kapanınca ekranı kapat, açılınca aç</string>
+</resources>

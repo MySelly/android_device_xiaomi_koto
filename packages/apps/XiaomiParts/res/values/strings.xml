@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Halcyon Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Xiaomi Features</string>
+
+    <!-- Common -->
+    <string name="enabled">Enabled</string>
+    <string name="disabled">Disabled</string>
+    <string name="reset">Reset</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="remove">Remove</string>
+    <string name="search_apps">Search apps</string>
+    <string name="all_apps">All</string>
+    <string name="no_matching_apps">No matching apps</string>
+    <string name="qs_add_tile">Add Quick Settings tile</string>
+    <string name="qs_add_tile_summary">Pin toggle to Quick Settings panel</string>
+    <string name="qs_tile_added">Quick Settings tile already added</string>
+    <string name="applist_show_system">Show system apps</string>
+    <string name="applist_select_multiple">Select multiple</string>
+    <string name="applist_exit_multiselect">Exit multi-select</string>
+    <string name="applist_more_options">More options</string>
+    <string name="applist_section_configured">Configured</string>
+    <string name="applist_section_not_installed">Not installed</string>
+    <string name="applist_section_other">Other apps</string>
+    <string name="applist_not_installed">Not installed</string>
+    <string name="applist_selected_count">%1$d selected</string>
+    <string name="applist_select_all">Select all</string>
+    <string name="applist_clear_selection">Clear</string>
+    <string name="applist_apply">Apply</string>
+    <string name="applist_bulk_dialog_title">Apply to %1$d apps</string>
+    <string name="applist_clear_search">Clear search</string>
+    <string name="applist_navigate_up">Navigate up</string>
+
+    <!-- Clear Speaker -->
+    <string name="clear_speaker_title">Clear speaker</string>
+    <string name="clear_speaker_summary_active">Playing audio sweep (%1$ds)</string>
+    <string name="clear_speaker_summary_idle">Play 30s audio sweep to clear dust from speaker</string>
+    <string name="clear_speaker_enable">Clean speaker</string>
+    <string name="clear_speaker_description">Plays a 30-second high-volume audio tone at maximum media volume to dislodge dust and moisture from the loudspeakers.</string>
+    <string name="clear_speaker_progress">Playing… %1$d seconds remaining</string>
+    <string name="clear_speaker_footer">Place the tablet with the screen facing down and turn volume up. Run once or twice if speaker audio still sounds muffled.</string>
+
+    <!-- Display Saturation -->
+    <string name="saturation_title">Display saturation</string>
+    <string name="saturation_summary_percent">%1$d%% saturation</string>
+    <string name="saturation_summary_per_app">%1$d%% (%2$d excluded apps)</string>
+    <string name="saturation_slider_title">Saturation level</string>
+    <string name="saturation_reset_default">Reset to default (100%)</string>
+    <string name="saturation_per_app_category">Per-app control</string>
+    <string name="saturation_per_app_title">Restore neutral saturation per app</string>
+    <string name="saturation_per_app_summary">Revert to 100% neutral saturation in selected apps</string>
+    <string name="saturation_per_app_manage">Excluded apps</string>
+    <string name="saturation_per_app_manage_summary">%1$d apps use neutral saturation</string>
+    <string name="saturation_pill_neutral">Neutral</string>
+    <string name="saturation_tile_title">Saturation</string>
+    <string name="saturation_gpu_note" formatted="false">Any value other than 100% makes the GPU draw every frame, which uses more power and can make the screen less smooth.</string>
+    <string name="saturation_preview_cd">Saturation sample preview</string>
+
+    <!-- High Brightness Mode -->
+    <string name="hbm_title">High brightness mode</string>
+    <string name="hbm_summary_on">On (peak panel brightness active)</string>
+    <string name="hbm_summary_off">Off</string>
+    <string name="hbm_summary_auto">Auto</string>
+    <string name="hbm_summary_auto_active">Auto (Active)</string>
+    <string name="hbm_summary_forced">On (Forced)</string>
+    <string name="hbm_enable_title">Enable High Brightness Mode</string>
+    <string name="hbm_trigger_lux_title">Trigger at %1$d lux</string>
+    <string name="hbm_trigger_lux_summary">Disables below %1$d lux</string>
+    <string name="hbm_trigger_lux_summary_with_ambient">Ambient: %1$d lux, disables below %2$d lux</string>
+    <string name="hbm_force_enable_title">Force enable HBM</string>
+    <string name="hbm_force_enable_summary">Force maximum panel brightness regardless of ambient light</string>
+    <string name="hbm_auto_off_title">Turn off on screen off</string>
+    <string name="hbm_auto_off_summary">Automatically reset high brightness mode when the display turns off</string>
+    <string name="hbm_description">Forces maximum panel luminance for outdoor readability. Extended use increases power draw and display heat.</string>
+    <string name="hbm_tile_title">High Brightness</string>
+    <string name="hbm_tile_auto">Auto</string>
+    <string name="hbm_tile_auto_active">Auto (Active)</string>
+    <string name="hbm_tile_forced">Forced</string>
+
+    <!-- DC Dimming -->
+    <string name="dc_dimming_title">DC dimming</string>
+    <string name="dc_dimming_enable_title">Enable DC dimming</string>
+    <string name="dc_dimming_description">Reduces screen flicker at low brightness by regulating voltage directly instead of high-frequency PWM switching.</string>
+    <string name="dc_dimming_summary_on">On</string>
+    <string name="dc_dimming_summary_off">Off</string>
+    <string name="dc_dimming_tile_title">DC Dimming</string>
+
+    <!-- Per-App Refresh Rate -->
+    <string name="refresh_rate_title">Per-app refresh rate</string>
+    <string name="refresh_rate_summary_custom">%1$d custom app overrides</string>
+    <string name="refresh_rate_summary_default">System default</string>
+    <string name="refresh_rate_tile_title">Refresh Rate</string>
+    <string name="refresh_rate_default">Default</string>
+    <string name="refresh_rate_hz">%1$d Hz</string>
+    <string name="refresh_rate_reset_all">Reset all overrides</string>
+
+    <!-- Thermal Profiles -->
+    <string name="thermal_title">Thermal profiles</string>
+    <string name="thermal_summary_custom">%1$d custom app overrides</string>
+    <string name="thermal_summary_auto">Automatic per-app tuning</string>
+    <string name="thermal_auto_detected">Auto</string>
+    <string name="thermal_reset_all">Reset all overrides</string>
+    <string name="thermal_profile_default">Default</string>
+    <string name="thermal_profile_gaming_heavy">Gaming (Performance)</string>
+    <string name="thermal_profile_gaming_balanced">Gaming (Balanced)</string>
+    <string name="thermal_profile_gaming_light">Gaming (Light)</string>
+    <string name="thermal_profile_camera">Camera</string>
+    <string name="thermal_profile_streaming">Video Streaming</string>
+    <string name="thermal_profile_video_chat">Video Chat</string>
+    <string name="thermal_profile_benchmark">Benchmark</string>
+    <string name="thermal_profile_navigation">Navigation</string>
+    <string name="thermal_profile_phone">Voice Call</string>
+
+    <!-- Game Touch -->
+    <string name="game_touch_title">Game touch</string>
+    <string name="game_touch_summary_count">%1$d games configured</string>
+    <string name="game_touch_summary_none">Touch tuning inactive</string>
+    <string name="game_touch_tile_title">Game Touch</string>
+    <string name="game_touch_games_category">Detected games</string>
+    <string name="game_touch_custom_category">Custom apps</string>
+    <string name="game_touch_no_games">No games detected automatically</string>
+    <string name="game_touch_add_app">Add app</string>
+    <string name="game_touch_add_app_summary">Select any installed app to tune touch</string>
+    <string name="game_touch_remove_app_title">Remove custom app</string>
+    <string name="game_touch_remove_app_msg">Stop tuning touch for %1$s?</string>
+    <string name="game_touch_tools_category">Tools</string>
+    <string name="game_touch_test_title">Touch sampling rate test</string>
+    <string name="game_touch_test_summary">Measure live, peak, and 1s average touch polling rate</string>
+    <string name="game_touch_test_hint_idle">Touch and drag continuously to measure</string>
+    <string name="game_touch_test_hint_active">Keep dragging to sample live polling rate…</string>
+    <string name="game_touch_test_stats">Peak: %1$d Hz   Avg (1s): %2$d Hz</string>
+    <string name="game_touch_app_enable">Enable game touch tuning</string>
+    <string name="game_touch_super_report">High touch reporting</string>
+    <string name="game_touch_super_report_summary">Activated automatically while game mode is running</string>
+    <string name="game_touch_tuning_category">Touch response tuning</string>
+    <string name="game_touch_expert_mode">Expert preset mode</string>
+    <string name="game_touch_expert_mode_summary">Use driver preset curves instead of individual sliders</string>
+    <string name="game_touch_expert_preset">Expert preset level</string>
+    <string name="game_touch_up_threshold">Touch release sensitivity</string>
+    <string name="game_touch_tolerance">Continuous touch smoothing</string>
+    <string name="game_touch_aim_sensitivity">Aim tracking precision</string>
+    <string name="game_touch_tap_stability">Tap stability</string>
+    <string name="game_touch_edge_filter">Edge mistouch prevention</string>
+    <string name="game_touch_reset_title">Reset to defaults</string>
+    <string name="game_touch_reset_msg">Restore default touch tuning for %1$s?</string>
+
+    <!-- Charging Limiter -->
+    <string name="charging_limiter_title">Charging limiter</string>
+    <string name="charging_limiter_description" formatted="false">Reduces battery wear by pausing charging at a target level before finishing to 100% or capping charge permanently.</string>
+    <string name="charging_limiter_enable_title">Enable charging limiter</string>
+    <string name="charging_limiter_mode_category">Charging mode</string>
+    <string name="charging_limiter_mode_adaptive">Adaptive</string>
+    <string name="charging_limiter_mode_adaptive_summary_learning">Learning usage pattern (%1$d/7 days), using fallback schedule</string>
+    <string name="charging_limiter_mode_adaptive_summary_learned">Holds at 80%%, finishes by %1$s (%2$d days analyzed)</string>
+    <string name="charging_limiter_mode_alarm">Alarm-based</string>
+    <string name="charging_limiter_mode_alarm_summary_set">Holds at 80%%, finishes before next alarm (%1$s)</string>
+    <string name="charging_limiter_mode_alarm_summary_none">Waiting for an alarm within 14 hours</string>
+    <string name="charging_limiter_mode_custom">Custom schedule</string>
+    <string name="charging_limiter_mode_custom_summary">Holds at 80%% between %1$s and %2$s</string>
+    <string name="charging_limiter_mode_limit">All-time limit</string>
+    <string name="charging_limiter_mode_limit_summary">Stops charging at %1$d%% and resumes after a 10%% drop</string>
+    <string name="charging_limiter_schedule_category">Schedule</string>
+    <string name="charging_limiter_start_time">Start time</string>
+    <string name="charging_limiter_end_time">End time</string>
+    <string name="charging_limiter_timepicker_title_start">Select start time</string>
+    <string name="charging_limiter_timepicker_title_end">Select end time</string>
+    <string name="charging_limiter_limit_category">Charge limit</string>
+    <string name="charging_limiter_limit_title">Stop charging at %1$d%%</string>
+    <string name="charging_limiter_limit_summary">Charging resumes if battery drops to %1$d%%</string>
+    <string name="charging_limiter_tile_title">Charging Limiter</string>
+    <string name="charging_limiter_summary_paused">Paused at %1$d%%</string>
+    <string name="charging_limiter_summary_limit">Limit to %1$d%%</string>
+    <string name="charging_limiter_summary_off">Off</string>
+    <string name="charging_limiter_footer" formatted="false">Adaptive mode detects your average 7 to 14 day idle window and finishes to 100% before you usually use your tablet or before an earlier alarm. While charging is paused, the lockscreen may show \"Connected, not charging\". When powered off, charging continues normally to 100%.</string>
+
+    <string name="stylus_title">Pen and cover</string>
+    <string name="stylus_tile_title">Pen mode</string>
+    <string name="stylus_summary_connected">Pen connected</string>
+    <string name="stylus_summary_forced">Pen mode always on</string>
+    <string name="stylus_summary_passive">Simple pen mode</string>
+    <string name="stylus_summary_none">No pen connected</string>
+    <string name="stylus_category">Pen</string>
+    <string name="stylus_force_title">Keep pen mode on</string>
+    <string name="stylus_force_summary">For pens that are not recognized by themselves</string>
+    <string name="stylus_passive_title">Simple pen mode</string>
+    <string name="stylus_passive_summary">For pens without a battery, makes the screen react to thin tips</string>
+    <string name="stylus_refresh_rate_title">%1$d Hz while a pen is in use</string>
+    <string name="stylus_refresh_rate_summary">Can make the lines of the pen steadier</string>
+    <string name="stylus_footer">Xiaomi and Redmi pens turn pen mode on when they connect over Bluetooth. Pen mode uses a bit more power, keep it on only if your pen does not work without it.</string>
+    <string name="smart_cover_category">Cover</string>
+    <string name="smart_cover_title">Smart cover</string>
+    <string name="smart_cover_summary">Turn the screen off when the cover is closed and on when it is opened</string>
+</resources>

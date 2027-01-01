@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Halcyon Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.hlcyn.xiaomiparts"
+    android:sharedUserId="android.uid.system">
+
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REAL_GET_TASKS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+
+    <application
+        android:allowBackup="false"
+        android:defaultToDeviceProtectedStorage="true"
+        android:directBootAware="true"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:persistent="true"
+        android:theme="@style/Theme.SubSettingsBase.Expressive">
+
+        <property
+            android:name="android.window.PROPERTY_ACTIVITY_EMBEDDING_SPLITS_ENABLED"
+            android:value="true" />
+
+        <activity
+            android:name=".ui.PartsActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize"
+            android:exported="false"
+            android:knownActivityEmbeddingCerts="@array/config_known_host_certs"
+            android:launchMode="singleTop"
+            android:taskAffinity="com.android.settings.root"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity-alias
+            android:name=".ClearSpeakerSettingsAlias"
+            android:enabled="true"
+            android:exported="true"
+            android:label="@string/clear_speaker_title"
+            android:targetActivity=".ui.PartsActivity">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.sound" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.hlcyn.xiaomiparts.summary/clear_speaker" />
+            <meta-data
+                android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                android:value="top_level_sound" />
+        </activity-alias>
+
+        <activity-alias
+            android:name=".TilePreferencesAlias"
+            android:enabled="true"
+            android:exported="true"
+            android:targetActivity=".ui.PartsActivity">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".SaturationSettingsAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/saturation_title"
+            android:targetActivity=".ui.PartsActivity">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.display" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.hlcyn.xiaomiparts.summary/saturation" />
+            <meta-data
+                android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                android:value="top_level_display" />
+        </activity-alias>
+
+        <activity-alias
+            android:name=".HbmSettingsAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/hbm_title"
+            android:targetActivity=".ui.PartsActivity">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.display" />
+            <meta-data
+                android:name="com.android.settings.group_key"
+                android:value="category_brightness" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.hlcyn.xiaomiparts.summary/hbm" />
+            <meta-data
+                android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                android:value="top_level_display" />
+        </activity-alias>
+
+        <activity-alias
+            android:name=".RefreshRateSettingsAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/refresh_rate_title"
+            android:targetActivity=".ui.PartsActivity">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.display" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.hlcyn.xiaomiparts.summary/refresh_rate" />
+            <meta-data
+                android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                android:value="top_level_display" />
+        </activity-alias>
+
+        <activity-alias
+            android:name=".DcDimmingSettingsAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/dc_dimming_title"
+            android:targetActivity=".ui.PartsActivity">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.display" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.hlcyn.xiaomiparts.summary/dc_dimming" />
+            <meta-data
+                android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                android:value="top_level_display" />
+        </activity-alias>
+
+        <activity-alias
+            android:name=".ChargingLimiterSettingsAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/charging_limiter_title"
+            android:targetActivity=".ui.PartsActivity">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.battery" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="20" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.hlcyn.xiaomiparts.summary/charging_limiter" />
+            <meta-data
+                android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                android:value="top_level_battery" />
+        </activity-alias>
+
+        <activity-alias
+            android:name=".ThermalSettingsAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/thermal_title"
+            android:targetActivity=".ui.PartsActivity">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.battery" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.hlcyn.xiaomiparts.summary/thermal" />
+            <meta-data
+                android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                android:value="top_level_battery" />
+        </activity-alias>
+
+        <activity-alias
+            android:name=".GameTouchSettingsAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/game_touch_title"
+            android:targetActivity=".ui.PartsActivity">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.apps" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.hlcyn.xiaomiparts.summary/game_touch" />
+            <meta-data
+                android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                android:value="top_level_apps" />
+        </activity-alias>
+
+        <activity-alias
+            android:name=".StylusSettingsAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/stylus_title"
+            android:targetActivity=".ui.PartsActivity">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.connect" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.hlcyn.xiaomiparts.summary/stylus" />
+            <meta-data
+                android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                android:value="top_level_connected_devices" />
+        </activity-alias>
+
+        <service
+            android:name=".core.PartsMonitorService"
+            android:exported="false" />
+
+        <service
+            android:name=".features.saturation.SaturationTileService"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_saturation"
+            android:label="@string/saturation_tile_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".features.hbm.HbmTileService"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_hbm"
+            android:label="@string/hbm_tile_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".features.gametouch.GameTouchTileService"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_game_touch"
+            android:label="@string/game_touch_tile_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".features.refreshrate.RefreshRateTileService"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_refresh_rate"
+            android:label="@string/refresh_rate_tile_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".features.dcdimming.DcDimmingTileService"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_dc_dimming"
+            android:label="@string/dc_dimming_tile_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".features.charginglimiter.ChargingLimiterTileService"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_qs_charging_limiter"
+            android:label="@string/charging_limiter_tile_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".features.stylus.StylusTileService"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_stylus"
+            android:label="@string/stylus_tile_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".core.PackageRemovedReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_FULLY_REMOVED" />
+                <action android:name="android.intent.action.PACKAGE_REMOVED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".core.BootCompletedReceiver"
+            android:directBootAware="true"
+            android:exported="true">
+            <intent-filter android:priority="1000">
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.ACTION_SHUTDOWN" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name=".core.SummaryProvider"
+            android:authorities="org.hlcyn.xiaomiparts.summary"
+            android:exported="true"
+            android:grantUriPermissions="false" />
+    </application>
+</manifest>

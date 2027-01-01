@@ -161,6 +161,7 @@ PRODUCT_PACKAGES += \
     FrameworksResOverlayKoto \
     Launcher3ResOverlayKoto \
     PowerOffAlarmOverlayKoto \
+    SettingsProviderResOverlayKoto \
     SettingsResOverlayKoto \
     SystemUIResOverlayKoto \
     TetheringResOverlayKoto \
@@ -282,6 +283,9 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/wifi/,$(TARGET_COPY_OUT_VENDOR)/etc/wifi)
+
+# XiaomiParts
+$(call inherit-product, $(LOCAL_PATH)/packages/apps/XiaomiParts/parts.mk)
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/koto/koto-vendor.mk)
